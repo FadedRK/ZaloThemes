@@ -1,5 +1,7 @@
-# Spec assets
+# Theme package specifications
 
-- `ICON_FILENAMES_FROM_SAMPLE.txt` lists the 129 icon PNG filenames present in both reference theme packages.
-- `zalo_alias_map.json` is not yet available. The private repository `FadedRK/ZolaRK-src` was checked read-only on its only discovered branch, `main`, including its recursive file tree and code search. No such JSON file was found.
-- Do not construct an alias map by guessing. Add the original authoritative file when it is supplied.
+- \`theme_file_manifest.json\` records the exact file paths and measured PNG dimensions, color modes, and formats extracted from both supplied theme ZIPs.
+- The manifest covers 12 page backgrounds, one launch image, eight chat bubbles, the cover, and 129 icon PNGs.
+- The two ZIPs have identical file sets and identical PNG specifications.
+- This is a package-file manifest only. It does not infer or replace Zalo's internal icon alias map.
+- \`zalo_alias_map.json\` is still a separate authoritative artifact and is not included until the original file is supplied.

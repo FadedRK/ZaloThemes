@@ -1,0 +1,27 @@
+{
+  "$schema_note": "Christmas Night dual-mode palette ([light, dark])",
+  "global": {
+    "accent": ["#D32F2F", "#E54848"],
+    "secondaryAccent": ["#2E7D32", "#43A047"],
+    "gold": ["#D4AF37", "#F2D16B"],
+    "background": ["#F5F9FD", "#0C182B"],
+    "surface": ["#FFFFFF", "#152338"],
+    "text_primary": ["#1A222C", "#F4F7FA"],
+    "text_secondary": ["#5F6E7D", "#A9B8C8"]
+  },
+  "navbar": {
+    "icon": ["#2E7D32", "#F2D16B"],
+    "title": ["#1B2632", "#F8FAFC"]
+  },
+  "tabbar": {
+    "icon_selected": ["#D32F2F", "#EF5350"],
+    "icon_normal": ["#2E7D32", "#88C999"],
+    "badge_background": ["#D32F2F", "#D32F2F"],
+    "badge_text": "#FFFFFF"
+  },
+  "bubble": {
+    "me_text": ["#FFFFFF", "#FFFFFF"],
+    "me_link": ["#FFF1C1", "#FFF1C1"],
+    "other_text": ["#1C1E21", "#F5F7FA"]
+  }
+}

@@ -170,3 +170,12 @@ colors.json 的 global/navbar/tabbar/bubble 分组、images/ 的 21 个文件名
 修改后先运行 validate_theme.py，再用 pack_theme.py 打包并生成预览图。
 映射表缺失时必须注明 alias 覆盖率未核验。
 ```
+
+
+## 9. 主题文件清单 manifest
+
+仓库提供 `spec/theme_file_manifest.json`，该文件直接由 Christmas Night 与 New Year 2027 两个 ZIP 的实际内容提取。两包的 `icon/`、`images/` 文件集合完全一致：129 个图标文件名、21 个图片文件名（12 张背景、8 张气泡、1 张启动图）；150 张 PNG 的逐文件尺寸、模式和格式也一致。
+
+`tools/validate_theme.py` 默认按该 manifest 核对具体路径和文件名，报告缺失文件及额外文件，并逐张核对宽、高、颜色模式和 PNG 格式。它不把“129 个图标”简单当成通过条件，也不尝试推测 Zalo 内部 alias。
+
+`spec/theme_file_manifest.json` 只描述包内可观察到的文件和图像规格，不是 `zalo_alias_map.json` 的替代品。

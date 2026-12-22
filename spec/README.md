@@ -1,7 +1,5 @@
-# Theme package specifications
+# Theme file specification
 
-- \`theme_file_manifest.json\` records the exact file paths and measured PNG dimensions, color modes, and formats extracted from both supplied theme ZIPs.
-- The manifest covers 12 page backgrounds, one launch image, eight chat bubbles, the cover, and 129 icon PNGs.
-- The two ZIPs have identical file sets and identical PNG specifications.
-- This is a package-file manifest only. It does not infer or replace Zalo's internal icon alias map.
-- \`zalo_alias_map.json\` is still a separate authoritative artifact and is not included until the original file is supplied.
+Use [theme_file_manifest.json](theme_file_manifest.json) as the standard file-name and image-dimension reference when creating a ZolaRK theme.
+
+The manifest contains 153 entries: 3 root files, 21 PNG files under images/, and 129 PNG files under icon/. It records exact paths and image specifications for validation.

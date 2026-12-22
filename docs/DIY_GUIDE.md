@@ -7,7 +7,7 @@
 
 ## 1. 标准主题包结构
 
-两份真实主题包结构完全一致，压缩包根目录直接包含：
+两份真实主题包结构完全一致，ZIP 根目录直接包含：
 
 ```text
 Theme.zip
@@ -39,11 +39,11 @@ Theme.zip
 └── icon/                      # 129 个语义图标 PNG
 ```
 
-注意：两个模板内 `images/` 共 21 张图，包括 12 张页面背景、1 张启动图、8 张气泡图。不能把背景另放到 `bg/`。
+两个模板内 `images/` 共 21 张图：12 张页面背景、1 张启动图、8 张气泡图。
 
 ## 2. config.json 真实字段
 
-圣诞包的真实配置如下；元旦包使用相同字段结构，仅主题信息、颜色和粒子类型不同。
+圣诞包真实配置如下；元旦包使用相同字段结构，仅主题信息、颜色和粒子类型不同。
 
 ```json
 {
@@ -84,9 +84,7 @@ Theme.zip
 
 ## 3. colors.json 真实字段
 
-两个主题都采用以下四个分组：`global`、`navbar`、`tabbar`、`bubble`。动态色值数组顺序是 **[浅色, 深色]**。
-
-圣诞包的真实结构：
+两个主题都采用四个分组：`global`、`navbar`、`tabbar`、`bubble`。动态色值数组顺序是 **[浅色, 深色]**。圣诞包真实结构：
 
 ```json
 {
@@ -118,7 +116,7 @@ Theme.zip
 }
 ```
 
-不要使用早期泛化示例中的 `light.primary` 或 `dark.primary`，它们并非样包的真实键。
+不要使用旧版泛化示例中的 `light.primary` 或 `dark.primary`，它们并非真实键名。
 
 ## 4. 图片规格（两个 ZIP 实测）
 
@@ -128,68 +126,47 @@ Theme.zip
 | 启动图 `launch_logo@3x.png` | 1 | 1179×2556 | RGB |
 | 聊天气泡 | 8 | 240×180 | RGBA |
 | 封面 `cover.png` | 1 | 按主题原图 | PNG |
-| 功能图标 | 129 | 按各图标原图 | PNG/RGBA |
+| 功能图标 | 129 | 按各图标原图 | RGBA |
 
-8 个气泡文件名：
-1. `bubble_me@3x.png`
-2. `bubble_me_dark@3x.png`
-3. `bubble_me_hl@3x.png`
-4. `bubble_me_hl_dark@3x.png`
-5. `bubble_other@3x.png`
-6. `bubble_other_dark@3x.png`
-7. `bubble_other_hl@3x.png`
-8. `bubble_other_hl_dark@3x.png`
+气泡文件名：
+`bubble_me@3x.png`、`bubble_me_dark@3x.png`、`bubble_me_hl@3x.png`、`bubble_me_hl_dark@3x.png`、`bubble_other@3x.png`、`bubble_other_dark@3x.png`、`bubble_other_hl@3x.png`、`bubble_other_hl_dark@3x.png`。
 
-两包 `bubble.capInsets` 实测均为 `[18, 22, 18, 22]`。
+两包 `bubble.capInsets` 均为 `[18, 22, 18, 22]`。
 
 ## 5. icon 目录与映射表
 
-两个真实样包均包含 **129 个同名语义图标**，覆盖原生界面和 ZolaRK 专属功能，例如：
+两个真实样包均包含 **129 个同名语义图标**，例如 `tab_chat@3x.png`、`tab_chat_active@3x.png`、`chat_header_call@3x.png`、`attach_camera@3x.png`、`msg_action_copy@3x.png`、`zolark_ai_reply@3x.png`、`zolark_chat_lock_active@3x.png`。
 
-```text
-tab_chat@3x.png
-tab_chat_active@3x.png
-tab_contacts@3x.png
-chat_header_call@3x.png
-attach_camera@3x.png
-msg_action_copy@3x.png
-zolark_ai_reply@3x.png
-zolark_chat_lock@3x.png
-zolark_chat_lock_active@3x.png
-```
+完整文件名见 `spec/christmas-icon-files.txt` 和 `spec/newyear_2027-icon-files.txt`。
 
-全量文件名可查看 `templates/christmas/ICON_FILES.txt` 和 `templates/newyear_2027/ICON_FILES.txt`。
-
-**映射表状态：** 已只读检查私有仓库 `FadedRK/ZolaRK-src` 的 `main` 分支（当前仅发现该分支）、递归文件树和代码搜索；未发现 `zalo_alias_map.json`，仓库根目录也没有 JSON 文件。因此没有把猜测内容写成映射表。图标文件数 129/129 不等于 alias mapping 覆盖率 100%。
+已只读检查私有仓库 `FadedRK/ZolaRK-src` 的 `main` 分支（当前仅发现该分支）、递归文件树和代码搜索，未找到 `zalo_alias_map.json`。因此没有伪造该映射表。129 个图标文件不等于 alias mapping 覆盖率 100%。
 
 ## 6. 打包安全规则
 
-- ZIP 根目录必须直接包含 `config.json`、`colors.json`、`cover.png`、`images/`、`icon/`。
-- 不要额外套一层主题文件夹。
-- 路径分隔符使用正斜杠 `/`。
-- 不允许绝对路径、`..`、反斜杠、符号链接。
-- 不要包含 `__MACOSX/`、`.DS_Store`。
-- 两个真实 ZIP 都是 153 个条目：3 个根文件 + 21 张 images + 129 张 icon。
+- ZIP 根目录直接包含 `config.json`、`colors.json`、`cover.png`、`images/`、`icon/`。
+- 不额外套一层主题文件夹，统一使用正斜杠 `/`。
+- 禁止绝对路径、`..`、反斜杠和符号链接。
+- 不包含 `__MACOSX/`、`.DS_Store`。
+- 两个真实 ZIP 都为 153 个条目：3 个根文件 + 21 张 images + 129 张 icon。
 
-## 7. 校验与打包
-
-安装依赖：`python -m pip install Pillow`
+## 7. 校验和打包
 
 ```bash
+python -m pip install Pillow
 python tools/validate_theme.py dist/ZTE_Christmas_Theme.zip
 python tools/validate_theme.py dist/ZTE_NewYear2027_Theme.zip
 python tools/pack_theme.py templates/christmas --output dist/MyChristmasTheme.zip
 python tools/pack_theme.py templates/newyear_2027 --output dist/MyNewYear2027Theme.zip
 ```
 
-当 `spec/zalo_alias_map.json` 存在时，校验器会计算 alias 到图标文件的覆盖；缺失时会明确输出未核验，不会伪报覆盖率。
+映射表存在时，校验器会尝试计算 alias 到图标文件的匹配；缺失时会明确输出未核验，不会伪报覆盖率。
 
 ## 8. AI 制作提示词
 
 ```text
-请以本仓库 templates/christmas/ 或 templates/newyear_2027/ 中的真实主题为基础制作主题。
-严格保留真实的 config.json 字段、colors.json 的 global/navbar/tabbar/bubble 分组、
-images/ 的 21 个准确文件名、气泡尺寸和 icon/ 的文件名。
-不要猜测缺失的 alias map。修改后先运行 validate_theme.py，再用 pack_theme.py 打包。
-生成预览图，并报告背景、气泡和图标文件数量；映射表缺失时必须标注 alias 覆盖率未核验。
+请以本仓库的真实主题模板为基础，保留 config.json 的真实字段、
+colors.json 的 global/navbar/tabbar/bubble 分组、images/ 的 21 个文件名、
+气泡尺寸及 icon/ 的文件名。不要猜测缺失的 alias map。
+修改后先运行 validate_theme.py，再用 pack_theme.py 打包并生成预览图。
+映射表缺失时必须注明 alias 覆盖率未核验。
 ```

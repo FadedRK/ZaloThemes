@@ -8,16 +8,16 @@ This repository keeps downloadable theme packs, unpacked reference templates, pr
 
 | Theme | Package | Reference template | Particle |
 |---|---|---|---|
-| Christmas Night / 圣诞夜 | [ZTE_Christmas_Theme.zip](dist/ZTE_Christmas_Theme.zip) | [templates/christmas](templates/christmas) | `snow` |
-| New Year 2027 / 2027 元旦 | [ZTE_NewYear2027_Theme.zip](dist/ZTE_NewYear2027_Theme.zip) | [templates/newyear_2027](templates/newyear_2027) | `confetti` |
+| Christmas Night / 圣诞夜 | Binary upload pending | [templates/christmas](templates/christmas) | `snow` |
+| New Year 2027 / 2027 元旦 | Binary upload pending | [templates/newyear_2027](templates/newyear_2027) | `confetti` |
 
-![Theme covers](previews/theme_gallery.png)
+The original ZIP archives and unpacked asset directories are included in the downloadable complete repository bundle supplied with this update. They still need to be uploaded as binary assets to GitHub's `dist/`, `templates/`, and `previews/` paths; the connected GitHub write interface available here accepts text files only.
 
 ## Quick import
 
 For a ZolaRK build that integrates the global ZTE theme engine:
 
-1. Download a theme ZIP from `dist/`.
+1. Download the theme ZIP after its binary upload is published under `dist/`.
 2. Open **ZolaRK Settings → Themes & Appearance → Import Theme**.
 3. Select the ZIP, then activate the imported theme.
 4. Test light/dark appearance, page backgrounds, chat bubbles, icons, and particle effects.
@@ -45,11 +45,9 @@ python tools/validate_theme.py dist/ZTE_NewYear2027_Theme.zip
 python tools/pack_theme.py templates/christmas --output dist/MyChristmasTheme.zip
 ```
 
-The validator checks the actual template structure, JSON, image integrity/dimensions, bubble completeness, flat ZIP root, and safe paths.
-
 ## Icon alias map
 
-Each supplied theme contains 129 icon PNGs. The authoritative `spec/zalo_alias_map.json` was not present in the inspected private `FadedRK/ZolaRK-src` repository tree (only the `main` branch was found). The icon filenames are listed in `spec/ICON_FILENAMES_FROM_SAMPLE.txt`, but this list is **not** a substitute for alias-to-filename mapping. Alias coverage remains unverified until the actual map is supplied.
+Each supplied theme contains 129 icon PNGs. The authoritative `spec/zalo_alias_map.json` was not present in the inspected private `FadedRK/ZolaRK-src` repository tree (only the `main` branch was found). The icon filenames are listed in `spec/christmas-icon-files.txt` and `spec/newyear_2027-icon-files.txt`, but these are **not** a substitute for alias-to-filename mapping. Alias coverage remains unverified until the actual map is supplied.
 
 ## Contributing
 

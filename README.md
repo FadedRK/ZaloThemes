@@ -1,54 +1,51 @@
 # ZaloThemes
 
-Community theme library for the **ZolaRK Global Theme Engine (ZTE)**.
+ZolaRK Global Theme Engine (ZTE) 的主题规范、真实参考配置与社区工具仓库。它与 ZolaRK 代码仓库分离，专注于主题包制作、校验和分享。
 
-This repository keeps downloadable theme packs, unpacked reference templates, previews, DIY documentation, and validation tools separate from the ZolaRK codebase.
+## 主题发布
 
-## Theme gallery
+成品主题 \`.zip\` 将统一发布在本仓库的 **[GitHub Releases](https://github.com/FadedRK/ZaloThemes/releases)**，并在 Release 说明中附带预览图、版本要求和校验结果。
 
-| Theme | Package | Reference template | Particle |
+当前仓库优先提供：
+
+- 基于真实主题包整理的 DIY 规范文档；
+- Christmas Night 与 New Year 2027 的真实 \`config.json\` / \`colors.json\` 参考配置；
+- 两份样包逐项比对生成的 \`spec/theme_file_manifest.json\`；
+- 根据 manifest 校验文件名、图片尺寸及 ZIP 根目录的工具；
+- 自动打包工具和社区投稿规范。
+
+## 真实样包
+
+本仓库的文件规范由以下两份主题包提取并相互验证：
+
+| 主题 | 主题 ID | 粒子效果 | 参考配置 |
 |---|---|---|---|
-| Christmas Night / 圣诞夜 | Binary upload pending | [templates/christmas](templates/christmas) | `snow` |
-| New Year 2027 / 2027 元旦 | Binary upload pending | [templates/newyear_2027](templates/newyear_2027) | `confetti` |
+| Christmas Night / 圣诞夜 | \`ZTE_Christmas_Night\` | \`snow\` | \`templates/christmas/\` |
+| New Year 2027 / 2027 元旦 | \`ZTE_NewYear_2027\` | \`confetti\` | \`templates/newyear_2027/\` |
 
-The original ZIP archives and unpacked asset directories are included in the downloadable complete repository bundle supplied with this update. They still need to be uploaded as binary assets to GitHub's `dist/`, `templates/`, and `previews/` paths; the connected GitHub write interface available here accepts text files only.
+两份样包的包内文件清单完全一致：3 个根文件、21 张 \`images/\` PNG、129 张 \`icon/\` PNG，共 153 个文件条目。所有 150 张 PNG 的文件名、尺寸、颜色模式和格式一致。
 
-## Quick import
+## 真实文件规范
 
-For a ZolaRK build that integrates the global ZTE theme engine:
+查看 [主题文件清单 manifest](spec/theme_file_manifest.json)。它记录包内实际文件名和逐图尺寸，不推测 Zalo 原生内部图标别名。图标 alias 映射表是另一份独立资料，不包含在这个 manifest 中。
 
-1. Download the theme ZIP after its binary upload is published under `dist/`.
-2. Open **ZolaRK Settings → Themes & Appearance → Import Theme**.
-3. Select the ZIP, then activate the imported theme.
-4. Test light/dark appearance, page backgrounds, chat bubbles, icons, and particle effects.
+## DIY、校验与打包
 
-## Verified package format
+完整说明见 [DIY 开发指南](docs/DIY_GUIDE.md)。本地使用需要 Python 3 和 Pillow：
 
-Both reference ZIPs contain 153 entries: three root files (`config.json`, `colors.json`, `cover.png`), 21 images (12 page backgrounds, one launch image, eight bubble assets), and 129 icon PNGs.
-
-Measured assets:
-- Page backgrounds and launch image: **1179×2556 RGB PNG**
-- Eight bubble assets: **240×180 RGBA PNG**
-- Both packs use `bubble.capInsets: [18, 22, 18, 22]`
-- Christmas particle: `snow`; New Year 2027 particle: `confetti`
-
-The exact JSON keys, filenames, and dimensions are documented in [docs/DIY_GUIDE.md](docs/DIY_GUIDE.md).
-
-## Validate and package
-
-Requires Python 3 and Pillow:
-
-```bash
+\`\`\`bash
 python -m pip install Pillow
-python tools/validate_theme.py dist/ZTE_Christmas_Theme.zip
-python tools/validate_theme.py dist/ZTE_NewYear2027_Theme.zip
-python tools/pack_theme.py templates/christmas --output dist/MyChristmasTheme.zip
-```
+python tools/validate_theme.py path/to/theme-folder
+python tools/validate_theme.py path/to/theme.zip
+python tools/pack_theme.py path/to/theme-folder --output dist/MyTheme.zip
+\`\`\`
 
-## Icon alias map
+校验器默认读取 \`spec/theme_file_manifest.json\`，逐项核对 manifest 中的路径、文件名、尺寸、颜色模式和 PNG 格式，同时检查漏文件、多余文件、JSON 结构和 ZIP 安全路径。
 
-Each supplied theme contains 129 icon PNGs. The authoritative `spec/zalo_alias_map.json` was not present in the inspected private `FadedRK/ZolaRK-src` repository tree (only the `main` branch was found). The icon filenames are listed in `spec/christmas-icon-files.txt` and `spec/newyear_2027-icon-files.txt`, but these are **not** a substitute for alias-to-filename mapping. Alias coverage remains unverified until the actual map is supplied.
+## 图标 alias 映射说明
 
-## Contributing
+\`theme_file_manifest.json\` 仅记录两个真实包中的文件名和素材规格，不代表 Zalo 原生内部资源映射。权威 \`zalo_alias_map.json\` 尚未从私有源码仓库中找到；在获得原始文件之前，不报告 alias 覆盖率，也不猜测映射关系。
 
-Community themes and remixes are welcome. Include author credit, a preview, the original ZIP, validation output, and the ZolaRK build used for testing. Only submit artwork you may legally redistribute.
+## 社区投稿
+
+欢迎提交原创主题或允许再分发的素材。请附主题名称、作者署名、预览图、目标 ZolaRK 版本及 \`validate_theme.py\` 校验结果。成品 ZIP 经校验后通过 GitHub Releases 发布。

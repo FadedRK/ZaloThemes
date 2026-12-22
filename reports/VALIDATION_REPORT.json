@@ -1,0 +1,42 @@
+{
+  "ZTE_Christmas_Theme.zip": {
+    "themeId": "ZTE_Christmas_Night",
+    "name": "Christmas Night",
+    "name_zh": "圣诞夜",
+    "name_vi": "Đêm Giáng Sinh",
+    "zip_entries": 153,
+    "root_files": ["colors.json", "config.json", "cover.png"],
+    "images": 21,
+    "icons": 129,
+    "backgrounds": 12,
+    "background_dimensions": "1179x2556 RGB",
+    "bubbles": 8,
+    "bubble_dimensions": "240x180 RGBA",
+    "bubble_capInsets": [18, 22, 18, 22],
+    "particle": {"type": "snow", "density": 1.0, "speed": 1.0, "opacity": 0.85},
+    "json_valid": true,
+    "flat_root": true,
+    "unsafe_paths": 0,
+    "alias_map_coverage": "not checked; authoritative mapping JSON absent from private source repository"
+  },
+  "ZTE_NewYear2027_Theme.zip": {
+    "themeId": "ZTE_NewYear_2027",
+    "name": "New Year 2027",
+    "name_zh": "2027 元旦",
+    "name_vi": "Tết Dương Lịch 2027",
+    "zip_entries": 153,
+    "root_files": ["colors.json", "config.json", "cover.png"],
+    "images": 21,
+    "icons": 129,
+    "backgrounds": 12,
+    "background_dimensions": "1179x2556 RGB",
+    "bubbles": 8,
+    "bubble_dimensions": "240x180 RGBA",
+    "bubble_capInsets": [18, 22, 18, 22],
+    "particle": {"type": "confetti", "density": 1.0, "speed": 1.0, "opacity": 0.85},
+    "json_valid": true,
+    "flat_root": true,
+    "unsafe_paths": 0,
+    "alias_map_coverage": "not checked; authoritative mapping JSON absent from private source repository"
+  }
+}

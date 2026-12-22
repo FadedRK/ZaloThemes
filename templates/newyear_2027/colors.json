@@ -1,0 +1,27 @@
+{
+  "$schema_note": "New Year 2027 dual-mode palette ([light, dark])",
+  "global": {
+    "accent": ["#D83434", "#EA4A52"],
+    "secondaryAccent": ["#E6B84C", "#F2CB6B"],
+    "gold": ["#E6B84C", "#F8DC84"],
+    "background": ["#FFF3E0", "#120D1D"],
+    "surface": ["#FFFBF0", "#241A33"],
+    "text_primary": ["#2A1E10", "#F8F0DC"],
+    "text_secondary": ["#7A6444", "#BBA98A"]
+  },
+  "navbar": {
+    "icon": ["#B9741F", "#E6B84C"],
+    "title": ["#2A1E10", "#FBF4E2"]
+  },
+  "tabbar": {
+    "icon_selected": ["#D83434", "#EA4A52"],
+    "icon_normal": ["#B9741F", "#D9AE55"],
+    "badge_background": ["#D83434", "#D83434"],
+    "badge_text": "#FFFFFF"
+  },
+  "bubble": {
+    "me_text": ["#FFFFFF", "#FFFFFF"],
+    "me_link": ["#FFF2CC", "#FFF2CC"],
+    "other_text": ["#2A1E10", "#F8F0DC"]
+  }
+}

@@ -1,3 +1,3 @@
 # Theme previews
 
-Add screenshots or contact sheets for the corresponding published theme packages here.
+`theme_gallery.png` contains the cover previews extracted from the two supplied theme ZIP files.

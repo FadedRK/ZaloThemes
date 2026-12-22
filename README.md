@@ -1,58 +1,56 @@
 # ZaloThemes
 
-A community theme library and DIY documentation hub for ZolaRK / ZolaCN.
+Community theme library for the **ZolaRK Global Theme Engine (ZTE)**.
 
-**Separate from the ZolaCN code repository.** This project hosts theme packs, previews, tutorials, specifications, and community contributions.
+This repository keeps downloadable theme packs, unpacked reference templates, previews, DIY documentation, and validation tools separate from the ZolaRK codebase.
 
-> **Implementation status (2026-12):** The current public ZolaCN README and `dylib/ZolaTheme.m` confirm individual chat-bubble images, an individual chat background, and top/bottom bar transparency settings. They do not establish a global ZIP theme importer, six-page background loader, global icon alias map, or particle engine. The proposed package format in this repository is a community convention under development, not a verified current app feature.
+## Theme gallery
 
-## Layout
+| Theme | Package | Reference template | Particle |
+|---|---|---|---|
+| Christmas Night / 圣诞夜 | [ZTE_Christmas_Theme.zip](dist/ZTE_Christmas_Theme.zip) | [templates/christmas](templates/christmas) | `snow` |
+| New Year 2027 / 2027 元旦 | [ZTE_NewYear2027_Theme.zip](dist/ZTE_NewYear2027_Theme.zip) | [templates/newyear_2027](templates/newyear_2027) | `confetti` |
 
-```text
-ZaloThemes/
-├── README.md
-├── docs/DIY_GUIDE.md
-├── docs/translations/{en,vi}/
-├── spec/                 # authoritative map when available
-├── templates/christmas/
-├── templates/spring_2027/
-├── dist/                 # validated release ZIPs
-├── previews/
-└── tools/{validate_theme.py,pack_theme.py}
-```
+![Theme covers](previews/theme_gallery.png)
 
-## Theme packs
+## Quick import
 
-No original Christmas or Spring 2027 theme assets have been supplied yet. Their folders are reserved; no fabricated ZIPs are advertised as downloads.
+For a ZolaRK build that integrates the global ZTE theme engine:
 
-| Theme | Preview | Download |
-|---|---|---|
-| Christmas | Awaiting original assets | Pending |
-| Spring 2027 | Awaiting original assets | Pending |
+1. Download a theme ZIP from `dist/`.
+2. Open **ZolaRK Settings → Themes & Appearance → Import Theme**.
+3. Select the ZIP, then activate the imported theme.
+4. Test light/dark appearance, page backgrounds, chat bubbles, icons, and particle effects.
 
-## Current supported workflow
+## Verified package format
 
-The currently checked public ZolaCN source exposes individual imports for My Bubble, Other Bubble, and Chat Background, plus top/bottom transparency settings. Use those controls for current builds. The global ZIP workflow is future-facing and requires a compatible importer in the app.
+Both reference ZIPs contain 153 entries: three root files (`config.json`, `colors.json`, `cover.png`), 21 images (12 page backgrounds, one launch image, eight bubble assets), and 129 icon PNGs.
 
-See the [DIY Guide](docs/DIY_GUIDE.md) for the status distinction, asset guidance, proposed draft format, and AI-assisted authoring prompt.
+Measured assets:
+- Page backgrounds and launch image: **1179×2556 RGB PNG**
+- Eight bubble assets: **240×180 RGBA PNG**
+- Both packs use `bubble.capInsets: [18, 22, 18, 22]`
+- Christmas particle: `snow`; New Year 2027 particle: `confetti`
+
+The exact JSON keys, filenames, and dimensions are documented in [docs/DIY_GUIDE.md](docs/DIY_GUIDE.md).
 
 ## Validate and package
 
+Requires Python 3 and Pillow:
+
 ```bash
-python tools/validate_theme.py path/to/theme-folder
-python tools/pack_theme.py path/to/theme-folder --output dist/MyTheme.zip
+python -m pip install Pillow
+python tools/validate_theme.py dist/ZTE_Christmas_Theme.zip
+python tools/validate_theme.py dist/ZTE_NewYear2027_Theme.zip
+python tools/pack_theme.py templates/christmas --output dist/MyChristmasTheme.zip
 ```
 
-The tools check archive hygiene, JSON syntax, PNG readability, and optional asset coverage. A clean validation result does not prove runtime compatibility with the app.
+The validator checks the actual template structure, JSON, image integrity/dimensions, bubble completeness, flat ZIP root, and safe paths.
+
+## Icon alias map
+
+Each supplied theme contains 129 icon PNGs. The authoritative `spec/zalo_alias_map.json` was not present in the inspected private `FadedRK/ZolaRK-src` repository tree (only the `main` branch was found). The icon filenames are listed in `spec/ICON_FILENAMES_FROM_SAMPLE.txt`, but this list is **not** a substitute for alias-to-filename mapping. Alias coverage remains unverified until the actual map is supplied.
 
 ## Contributing
 
-PRs are welcome. Submit original/redistributable artwork, a preview, author credit, version tested, and import notes. Keep ZIP roots flat and exclude `__MACOSX`, `.DS_Store`, absolute paths, and parent traversal paths.
-
-Artwork retains its author's license. Documentation and tooling are MIT unless otherwise stated. Do not redistribute third-party characters, game assets, logos, or promotional art without permission.
-
-## Languages
-
-- [简体中文 DIY 指南](docs/DIY_GUIDE.md)
-- [English quick guide](docs/translations/en/README.md)
-- [Tiếng Việt](docs/translations/vi/README.md)
+Community themes and remixes are welcome. Include author credit, a preview, the original ZIP, validation output, and the ZolaRK build used for testing. Only submit artwork you may legally redistribute.

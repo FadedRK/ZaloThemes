@@ -1,7 +1,3 @@
-# Distribution packages
+# Distribution output
 
-The canonical theme archives are:
-- `ZTE_Christmas_Theme.zip`
-- `ZTE_NewYear2027_Theme.zip`
-
-Both archives are included in the local complete repository bundle. The connected GitHub write interface supports UTF-8 text files but not binary ZIP uploads; publish these two archives to this directory through the GitHub web UI or Git client to create direct download links.
+Official ready-to-import theme ZIP packages will be published through [GitHub Releases](https://github.com/FadedRK/ZaloThemes/releases). This directory is reserved for maintainer packaging outputs; Releases are the stable download entry point for community users.

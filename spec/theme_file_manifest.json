@@ -1,0 +1,277 @@
+{
+  "manifest_version": 1,
+  "description": "Exact package file names and PNG size specifications extracted from both supplied ZTE theme ZIPs. No Zalo internal icon alias mapping is inferred.",
+  "source_comparison": {
+    "packages": [
+      "ZTE_Christmas_Theme.zip",
+      "ZTE_NewYear2027_Theme.zip"
+    ],
+    "file_sets_identical": true,
+    "png_filename_sets_identical": true,
+    "image_specs_identical": true,
+    "total_file_entries_per_package": 153,
+    "root_file_count": 3,
+    "images_png_count": 21,
+    "background_count": 12,
+    "bubble_count": 8,
+    "icon_png_count": 129
+  },
+  "package_layout": {
+    "root_files": [
+      "colors.json",
+      "config.json",
+      "cover.png"
+    ],
+    "allowed_asset_directories": [
+      "images",
+      "icon"
+    ],
+    "expected_file_count": 153
+  },
+  "root_assets": {
+    "cover": {
+      "path": "cover.png",
+      "width": 600,
+      "height": 780,
+      "mode": "RGB",
+      "format": "PNG"
+    }
+  },
+  "images": {
+    "backgrounds": [
+      {
+        "width": 1179,
+        "height": 2556,
+        "mode": "RGB",
+        "format": "PNG",
+        "files": [
+          "images/chat_bg@3x.png",
+          "images/chat_bg_dark@3x.png",
+          "images/contacts_bg@3x.png",
+          "images/contacts_bg_dark@3x.png",
+          "images/discover_bg@3x.png",
+          "images/discover_bg_dark@3x.png",
+          "images/home_bg@3x.png",
+          "images/home_bg_dark@3x.png",
+          "images/me_bg@3x.png",
+          "images/me_bg_dark@3x.png",
+          "images/timeline_bg@3x.png",
+          "images/timeline_bg_dark@3x.png"
+        ]
+      }
+    ],
+    "launch": {
+      "path": "images/launch_logo@3x.png",
+      "width": 1179,
+      "height": 2556,
+      "mode": "RGB",
+      "format": "PNG"
+    },
+    "bubbles": [
+      {
+        "width": 240,
+        "height": 180,
+        "mode": "RGBA",
+        "format": "PNG",
+        "files": [
+          "images/bubble_me@3x.png",
+          "images/bubble_me_dark@3x.png",
+          "images/bubble_me_hl@3x.png",
+          "images/bubble_me_hl_dark@3x.png",
+          "images/bubble_other@3x.png",
+          "images/bubble_other_dark@3x.png",
+          "images/bubble_other_hl@3x.png",
+          "images/bubble_other_hl_dark@3x.png"
+        ]
+      }
+    ]
+  },
+  "icons": {
+    "count": 129,
+    "groups": [
+      {
+        "width": 48,
+        "height": 48,
+        "mode": "RGBA",
+        "format": "PNG",
+        "files": [
+          "icon/cell_arrow@3x.png",
+          "icon/checkbox_off@3x.png",
+          "icon/checkbox_on@3x.png",
+          "icon/home_icon_mute@3x.png",
+          "icon/home_icon_pin@3x.png",
+          "icon/icon_chevron_down@3x.png",
+          "icon/icon_open_external@3x.png",
+          "icon/msg_react_heart@3x.png",
+          "icon/msg_status_failed@3x.png",
+          "icon/msg_status_received@3x.png",
+          "icon/msg_status_seen@3x.png",
+          "icon/msg_status_sending@3x.png",
+          "icon/msg_status_sent@3x.png",
+          "icon/nav_add@3x.png"
+        ]
+      },
+      {
+        "width": 72,
+        "height": 72,
+        "mode": "RGBA",
+        "format": "PNG",
+        "files": [
+          "icon/action_edit@3x.png",
+          "icon/action_translate@3x.png",
+          "icon/attach_media_store@3x.png",
+          "icon/attach_trending@3x.png",
+          "icon/chat_header_call@3x.png",
+          "icon/chat_header_menu@3x.png",
+          "icon/chat_header_video@3x.png",
+          "icon/chat_info_classify@3x.png",
+          "icon/contacts_add_friend@3x.png",
+          "icon/icon_arrow_down@3x.png",
+          "icon/inbox_action_delete@3x.png",
+          "icon/inbox_action_multiselect@3x.png",
+          "icon/inbox_action_mute@3x.png",
+          "icon/inbox_action_pin@3x.png",
+          "icon/inbox_action_unread@3x.png",
+          "icon/input_gif@3x.png",
+          "icon/me_business@3x.png",
+          "icon/me_cloud@3x.png",
+          "icon/me_my_documents@3x.png",
+          "icon/me_privacy@3x.png",
+          "icon/me_qr_wallet@3x.png",
+          "icon/me_security@3x.png",
+          "icon/me_switch_profile@3x.png",
+          "icon/me_zstyle@3x.png",
+          "icon/menu_calendar@3x.png",
+          "icon/menu_create_group@3x.png",
+          "icon/menu_devices@3x.png",
+          "icon/menu_group_call@3x.png",
+          "icon/nav_back@3x.png",
+          "icon/nav_close@3x.png",
+          "icon/nav_group_manager@3x.png",
+          "icon/nav_more@3x.png",
+          "icon/nav_notify@3x.png",
+          "icon/nav_post_feed@3x.png",
+          "icon/nav_qr@3x.png",
+          "icon/nav_search@3x.png",
+          "icon/nav_settings@3x.png",
+          "icon/settings_about@3x.png",
+          "icon/settings_account@3x.png",
+          "icon/settings_appearance@3x.png",
+          "icon/settings_block@3x.png",
+          "icon/settings_calls@3x.png",
+          "icon/settings_contacts@3x.png",
+          "icon/settings_help@3x.png",
+          "icon/settings_hide@3x.png",
+          "icon/settings_logout@3x.png",
+          "icon/settings_mail@3x.png",
+          "icon/settings_messages@3x.png",
+          "icon/settings_notifications@3x.png",
+          "icon/settings_timeline@3x.png",
+          "icon/settings_utilities@3x.png",
+          "icon/settings_warning@3x.png",
+          "icon/tab_chat@3x.png",
+          "icon/tab_chat_active@3x.png",
+          "icon/tab_contacts@3x.png",
+          "icon/tab_contacts_active@3x.png",
+          "icon/tab_discover@3x.png",
+          "icon/tab_discover_active@3x.png",
+          "icon/tab_group@3x.png",
+          "icon/tab_group_active@3x.png",
+          "icon/tab_me@3x.png",
+          "icon/tab_me_active@3x.png",
+          "icon/tab_more@3x.png",
+          "icon/tab_more_active@3x.png",
+          "icon/tab_timeline@3x.png",
+          "icon/tab_timeline_active@3x.png",
+          "icon/timeline_comment@3x.png",
+          "icon/timeline_like@3x.png",
+          "icon/zolark_chat_lock@3x.png",
+          "icon/zolark_chat_lock_active@3x.png",
+          "icon/zolark_local_pin@3x.png",
+          "icon/zolark_stego_shield@3x.png",
+          "icon/zolark_stego_shield_active@3x.png"
+        ]
+      },
+      {
+        "width": 84,
+        "height": 84,
+        "mode": "RGBA",
+        "format": "PNG",
+        "files": [
+          "icon/input_keyboard@3x.png",
+          "icon/input_more@3x.png",
+          "icon/input_photo@3x.png",
+          "icon/input_send@3x.png",
+          "icon/input_sticker@3x.png",
+          "icon/input_voice@3x.png"
+        ]
+      },
+      {
+        "width": 96,
+        "height": 96,
+        "mode": "RGBA",
+        "format": "PNG",
+        "files": [
+          "icon/attach_camera@3x.png",
+          "icon/contacts_group@3x.png",
+          "icon/media_pause@3x.png",
+          "icon/media_play@3x.png",
+          "icon/msg_action_copy@3x.png",
+          "icon/msg_action_delete@3x.png",
+          "icon/msg_action_download@3x.png",
+          "icon/msg_action_edit@3x.png",
+          "icon/msg_action_forward@3x.png",
+          "icon/msg_action_info@3x.png",
+          "icon/msg_action_multiselect@3x.png",
+          "icon/msg_action_pin@3x.png",
+          "icon/msg_action_quick_reply@3x.png",
+          "icon/msg_action_recall@3x.png",
+          "icon/msg_action_reminder@3x.png",
+          "icon/msg_action_reply@3x.png",
+          "icon/msg_action_resend@3x.png",
+          "icon/msg_action_speak@3x.png",
+          "icon/msg_action_translate@3x.png",
+          "icon/zolark_ai_reply@3x.png",
+          "icon/zolark_clown@3x.png",
+          "icon/zolark_repeat@3x.png",
+          "icon/zolark_save_voice@3x.png",
+          "icon/zolark_scheduled_recall@3x.png"
+        ]
+      },
+      {
+        "width": 144,
+        "height": 144,
+        "mode": "RGBA",
+        "format": "PNG",
+        "files": [
+          "icon/attach_contact@3x.png",
+          "icon/attach_document@3x.png",
+          "icon/attach_doodle@3x.png",
+          "icon/attach_gif@3x.png",
+          "icon/attach_location@3x.png",
+          "icon/attach_my_documents@3x.png",
+          "icon/attach_poll@3x.png",
+          "icon/attach_quick_message@3x.png",
+          "icon/attach_reminder@3x.png",
+          "icon/attach_typo@3x.png",
+          "icon/zolark_live_photo@3x.png",
+          "icon/zolark_voice_pack@3x.png"
+        ]
+      }
+    ]
+  },
+  "sample_themes": {
+    "christmas": {
+      "themeId": "ZTE_Christmas_Night",
+      "name": "Christmas Night",
+      "name_zh": "圣诞夜",
+      "particle_type": "snow"
+    },
+    "newyear_2027": {
+      "themeId": "ZTE_NewYear_2027",
+      "name": "New Year 2027",
+      "name_zh": "2027 元旦",
+      "particle_type": "confetti"
+    }
+  }
+}

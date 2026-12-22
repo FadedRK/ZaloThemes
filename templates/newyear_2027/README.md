@@ -1,3 +1,3 @@
-## New Year 2027 template
+## New Year 2027 reference configuration
 
-Unpacked reference assets from `ZTE_NewYear2027_Theme.zip`. This is Gregorian New Year / 元旦, not Lunar New Year / Spring Festival. The canonical config.json and colors.json are committed here; the full binary PNG tree is included in the downloadable repository bundle and awaits binary upload to GitHub.
+This is the Gregorian New Year / 元旦 theme, not Lunar New Year / Spring Festival. The authentic `config.json` and `colors.json` from `ZTE_NewYear2027_Theme.zip` are kept here. Exact asset filenames and per-file PNG dimensions are documented in [`spec/theme_file_manifest.json`](../../spec/theme_file_manifest.json). The final ready-to-import ZIP will be published through GitHub Releases.

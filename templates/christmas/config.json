@@ -1,0 +1,28 @@
+{
+  "themeId": "ZTE_Christmas_Night",
+  "name": "Christmas Night",
+  "name_zh": "圣诞夜",
+  "name_vi": "Đêm Giáng Sinh",
+  "author": "ZolaThemeEngine",
+  "version": "1.0.0",
+  "appearance": "auto",
+  "description": "Christmas Night dual-mode global theme: frost-white winter day & starry midnight dark wallpapers, velvet red/gold bubbles, and 129 semantic Christmas icons.",
+  "bubble": {
+    "capInsets": [18, 22, 18, 22],
+    "senderTextColor": ["#FFFFFF", "#FFFFFF"],
+    "senderLinkColor": ["#FFF1C1", "#FFF1C1"],
+    "receiverTextColor": ["#1C1E21", "#F5F7FA"]
+  },
+  "pageBackgrounds": {
+    "dimAlphaLight": 0.0,
+    "dimAlphaDark": 0.0,
+    "useGlobalFallback": false
+  },
+  "particle": {
+    "type": "snow",
+    "density": 1.0,
+    "speed": 1.0,
+    "opacity": 0.85
+  },
+  "blacklistViewControllers": []
+}

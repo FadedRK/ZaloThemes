@@ -1,21 +1,9 @@
-# ZaloThemes – Hướng dẫn nhanh
+# ZaloThemes – Hướng dẫn DIY
 
-ZaloThemes là kho cộng đồng độc lập dành cho giao diện ZolaRK / ZolaCN: chia sẻ theme, ảnh xem trước, tài liệu DIY và công cụ đóng gói.
+Tài liệu này được đối chiếu với hai gói theme thực tế: Christmas Night và New Year 2027. Mỗi gói có 153 mục ZIP: 3 tệp ở thư mục gốc, 21 ảnh trong images/ và 129 icon PNG trong icon/.
 
-**Lưu ý về phiên bản:** mã nguồn ZolaCN công khai hiện xác nhận việc chọn riêng ảnh bong bóng của mình, bong bóng đối phương, hình nền chat và bật/tắt thanh trên/dưới trong suốt. Chưa có bằng chứng trong mã nguồn đã kiểm tra về trình nhập ZIP theme toàn cục, bộ nền sáu trang, bản đồ alias icon, màu toàn cục hoặc hiệu ứng hạt.
+12 ảnh nền trang và ảnh khởi động có kích thước 1179×2556 RGB. Tám ảnh bong bóng có kích thước 240×180 RGBA. bubble.capInsets là [18,22,18,22]. Christmas dùng particle snow; New Year 2027 dùng confetti.
 
-## Sử dụng tính năng hiện có
+config.json dùng các nhóm bubble, pageBackgrounds, particle; colors.json dùng global, navbar, tabbar và bubble. Mảng màu theo thứ tự [sáng,tối].
 
-1. Chuẩn bị ảnh bong bóng của bạn.
-2. Chuẩn bị ảnh bong bóng của đối phương.
-3. Chuẩn bị ảnh nền chat.
-4. Mở phần cài đặt giao diện ZolaCN trong Zalo và nhập từng ảnh qua Photos hoặc Files.
-5. Kiểm tra tin nhắn ngắn/dài và cả giao diện sáng/tối.
-
-## Theme ZIP trong tương lai
-
-Cấu trúc ZIP toàn cục trong tài liệu DIY là quy ước đang đề xuất. Chỉ sử dụng khi phiên bản ZolaRK tương thích đã có trình nhập ZIP. Vui lòng dùng template và alias map chính thức; không tự đoán tên file hoặc khóa JSON.
-
-## Đóng góp
-
-Chúng tôi hoan nghênh theme có ảnh gốc hoặc có quyền phân phối. Hãy kèm ảnh preview, tên tác giả, hướng dẫn sử dụng và phiên bản đã kiểm tra.
+Xem [hướng dẫn đầy đủ bằng tiếng Trung](../../DIY_GUIDE.md) để biết danh sách tên file và ví dụ JSON chính xác. Chưa tìm thấy zalo_alias_map.json trong kho mã nguồn riêng đã kiểm tra, nên chưa thể xác minh độ phủ alias. Không tự đoán hoặc tạo giả file mapping.

@@ -1,3 +1,3 @@
-## Christmas Night reference configuration
+# Reference configuration
 
-This directory keeps the authentic `config.json` and `colors.json` extracted from `ZTE_Christmas_Theme.zip`. Exact asset filenames and per-file PNG dimensions are documented in [`spec/theme_file_manifest.json`](../../spec/theme_file_manifest.json). The final ready-to-import ZIP will be published through GitHub Releases.
+This folder contains a reference config.json and colors.json example. Use them as a starting point and check required asset names and dimensions in [theme_file_manifest.json](../../spec/theme_file_manifest.json).

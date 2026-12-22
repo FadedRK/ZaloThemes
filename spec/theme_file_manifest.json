@@ -1,21 +1,6 @@
 {
   "manifest_version": 1,
-  "description": "Exact package file names and PNG size specifications extracted from both supplied ZTE theme ZIPs. No Zalo internal icon alias mapping is inferred.",
-  "source_comparison": {
-    "packages": [
-      "ZTE_Christmas_Theme.zip",
-      "ZTE_NewYear2027_Theme.zip"
-    ],
-    "file_sets_identical": true,
-    "png_filename_sets_identical": true,
-    "image_specs_identical": true,
-    "total_file_entries_per_package": 153,
-    "root_file_count": 3,
-    "images_png_count": 21,
-    "background_count": 12,
-    "bubble_count": 8,
-    "icon_png_count": 129
-  },
+  "description": "Canonical ZolaRK Global Theme Engine file specification for full-coverage themes (153 core files) and optional extended assets.",
   "package_layout": {
     "root_files": [
       "colors.json",
@@ -26,15 +11,42 @@
       "images",
       "icon"
     ],
+    "supported_extensions": [
+      "png",
+      "jpg",
+      "jpeg",
+      "pdf"
+    ],
+    "max_uncompressed_bytes": 67108864,
     "expected_file_count": 153
+  },
+  "particle_types": [
+    "none",
+    "snow",
+    "confetti"
+  ],
+  "bubble_luminance_guards": {
+    "bubble_other_light_min": 0.45,
+    "bubble_other_light_recommended_min": 0.56,
+    "bubble_other_dark_max": 0.58,
+    "bubble_other_dark_recommended_max": 0.45,
+    "bubble_me_dark_max": 0.68,
+    "bubble_me_dark_recommended_max": 0.56,
+    "note": "Engine computes center 40%x40% perceived luminance (0..1). Bubbles violating hard limits are skipped to prevent unreadable text."
   },
   "root_assets": {
     "cover": {
       "path": "cover.png",
       "width": 600,
       "height": 780,
-      "mode": "RGB",
-      "format": "PNG"
+      "allowed_formats": [
+        "PNG",
+        "JPEG"
+      ],
+      "allowed_modes": [
+        "RGB",
+        "RGBA"
+      ]
     }
   },
   "images": {
@@ -42,8 +54,14 @@
       {
         "width": 1179,
         "height": 2556,
-        "mode": "RGB",
-        "format": "PNG",
+        "allowed_formats": [
+          "PNG",
+          "JPEG"
+        ],
+        "allowed_modes": [
+          "RGB",
+          "RGBA"
+        ],
         "files": [
           "images/chat_bg@3x.png",
           "images/chat_bg_dark@3x.png",
@@ -60,19 +78,67 @@
         ]
       }
     ],
+    "optional_backgrounds": [
+      {
+        "width": 1179,
+        "height": 2556,
+        "allowed_formats": [
+          "PNG",
+          "JPEG"
+        ],
+        "allowed_modes": [
+          "RGB",
+          "RGBA"
+        ],
+        "files": [
+          "images/settings_bg@3x.png",
+          "images/settings_bg_dark@3x.png"
+        ]
+      },
+      {
+        "width": 1179,
+        "height": 720,
+        "allowed_formats": [
+          "PNG",
+          "JPEG"
+        ],
+        "allowed_modes": [
+          "RGB",
+          "RGBA"
+        ],
+        "files": [
+          "images/profile_header_bg@3x.png",
+          "images/profile_header_bg_dark@3x.png"
+        ]
+      }
+    ],
     "launch": {
       "path": "images/launch_logo@3x.png",
       "width": 1179,
       "height": 2556,
-      "mode": "RGB",
-      "format": "PNG"
+      "allowed_formats": [
+        "PNG",
+        "JPEG"
+      ],
+      "allowed_modes": [
+        "RGB",
+        "RGBA"
+      ]
     },
     "bubbles": [
       {
-        "width": 240,
-        "height": 180,
-        "mode": "RGBA",
-        "format": "PNG",
+        "recommended_width": 240,
+        "recommended_height": 180,
+        "min_width": 96,
+        "min_height": 72,
+        "max_width": 480,
+        "max_height": 360,
+        "allowed_formats": [
+          "PNG"
+        ],
+        "allowed_modes": [
+          "RGBA"
+        ],
         "files": [
           "images/bubble_me@3x.png",
           "images/bubble_me_dark@3x.png",
@@ -92,8 +158,12 @@
       {
         "width": 48,
         "height": 48,
-        "mode": "RGBA",
-        "format": "PNG",
+        "allowed_formats": [
+          "PNG"
+        ],
+        "allowed_modes": [
+          "RGBA"
+        ],
         "files": [
           "icon/cell_arrow@3x.png",
           "icon/checkbox_off@3x.png",
@@ -114,8 +184,12 @@
       {
         "width": 72,
         "height": 72,
-        "mode": "RGBA",
-        "format": "PNG",
+        "allowed_formats": [
+          "PNG"
+        ],
+        "allowed_modes": [
+          "RGBA"
+        ],
         "files": [
           "icon/action_edit@3x.png",
           "icon/action_translate@3x.png",
@@ -195,8 +269,12 @@
       {
         "width": 84,
         "height": 84,
-        "mode": "RGBA",
-        "format": "PNG",
+        "allowed_formats": [
+          "PNG"
+        ],
+        "allowed_modes": [
+          "RGBA"
+        ],
         "files": [
           "icon/input_keyboard@3x.png",
           "icon/input_more@3x.png",
@@ -209,8 +287,12 @@
       {
         "width": 96,
         "height": 96,
-        "mode": "RGBA",
-        "format": "PNG",
+        "allowed_formats": [
+          "PNG"
+        ],
+        "allowed_modes": [
+          "RGBA"
+        ],
         "files": [
           "icon/attach_camera@3x.png",
           "icon/contacts_group@3x.png",
@@ -241,8 +323,12 @@
       {
         "width": 144,
         "height": 144,
-        "mode": "RGBA",
-        "format": "PNG",
+        "allowed_formats": [
+          "PNG"
+        ],
+        "allowed_modes": [
+          "RGBA"
+        ],
         "files": [
           "icon/attach_contact@3x.png",
           "icon/attach_document@3x.png",
@@ -258,20 +344,19 @@
           "icon/zolark_voice_pack@3x.png"
         ]
       }
+    ],
+    "optional_files": [
+      {
+        "path": "icon/nav_shadow@3x.png",
+        "width": 72,
+        "height": 72,
+        "allowed_formats": [
+          "PNG"
+        ],
+        "allowed_modes": [
+          "RGBA"
+        ]
+      }
     ]
-  },
-  "sample_themes": {
-    "christmas": {
-      "themeId": "ZTE_Christmas_Night",
-      "name": "Christmas Night",
-      "name_zh": "圣诞夜",
-      "particle_type": "snow"
-    },
-    "newyear_2027": {
-      "themeId": "ZTE_NewYear_2027",
-      "name": "New Year 2027",
-      "name_zh": "2027 元旦",
-      "particle_type": "confetti"
-    }
   }
 }

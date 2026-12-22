@@ -2,43 +2,51 @@
 
 # ZolaRK Global Theme DIY Guide
 
-This guide is for creating themes for ZolaRK builds that include the Global Theme Engine. Use the manifest as the exact file-name and image-spec reference while preparing your theme folder.
+Build custom Light & Dark themes for the **ZolaRK Global Theme Engine**. Browse [Asset Quick Reference](../spec/ASSET_REFERENCE.md) for grouped filenames, or use [theme_file_manifest.json](../spec/theme_file_manifest.json) and [zalo_alias_map.json](../spec/zalo_alias_map.json) as machine-readable references.
 
-## 1. Theme folder structure
+---
 
-The ZIP root must contain these three files and two asset directories:
+## 1. Engine Capabilities & Rules
 
-~~~text
-Theme/
-├── config.json
-├── colors.json
-├── cover.png
-├── images/       # 21 PNG files
-└── icon/         # 129 PNG files
-~~~
+- **Priority order**: `Per-slot Custom Chat Background / Bubble` > `Active Global Theme Pack` > `Native Zalo`.
+- **Lightweight or full themes**: You only need `config.json` (plus `colors.json` if overriding colors) at the ZIP root. Any omitted wallpaper, bubble, or icon safely falls back to native Zalo.
+- **Full-color icon rendering**: All themed icons are automatically locked to `AlwaysOriginal` with anti-tinting guards, so colorful game gear, stickers, or painted art keep their original colors instead of turning into monochrome blocks.
+- **Light & Dark auto-switching**: Append `_dark` before `@3x` (e.g., `images/chat_bg_dark@3x.jpg`). Page backgrounds and icons fall back to the light file when `_dark` is absent; **chat bubbles require an explicit `_dark` file** in Dark Mode.
+- **Supported formats & size cap**: `.png`, `.jpg` / `.jpeg`, and `.pdf` (`@3x` recommended). Use `.jpg` for HD photographic backgrounds to stay comfortably under the **64 MB uncompressed ZIP limit**, and transparent **RGBA `.png`** for bubbles and icons.
 
-The 21 files in images/ are:
+---
 
-- Launch image: launch_logo@3x.png.
-- Six page backgrounds in light and dark variants: home, contacts, discover, timeline, me, and chat (12 files total).
-- Eight chat bubbles: bubble_me, bubble_me_dark, bubble_me_hl, bubble_me_hl_dark, bubble_other, bubble_other_dark, bubble_other_hl, bubble_other_hl_dark (all with the @3x.png suffix).
+## 2. Folder Structure (Flat ZIP Root)
 
-The complete 153-entry list (3 root files, 21 images, 129 icons) and per-image specifications are in [theme_file_manifest.json](../spec/theme_file_manifest.json).
+```text
+MyTheme/
+├── config.json         # Required metadata, bubble capInsets & particle config
+├── colors.json         # Recommended [light, dark] palette
+├── cover.png           # Recommended 600×780 preview card (PNG or JPG)
+├── images/             # Optional launch splash, Light/Dark backgrounds & 8 chat bubbles
+└── icon/               # Optional subset or full 129 RGBA PNG icons
+```
 
-## 2. config.json
+> Do **not** include `tabbar_bg` or `navbar_bg` so ZolaRK's Liquid Glass bottom bar and transparent navigation bar stay intact.
 
-Use the field names and nesting shown below. The reference configs use snow and confetti particle types; none disables the effect.
+---
 
-~~~json
+## 3. `config.json` & `colors.json`
+
+### `config.json`
+
+Supported `particle.type` values: `"none"`, `"snow"`, `"confetti"` (`density`: `0.2–2.0`, `speed`: `0.3–2.0`, `opacity`: `0.15–1.0`).
+
+```json
 {
-  "themeId": "MyTheme",
+  "themeId": "MyCustomTheme",
   "name": "My Theme",
   "name_zh": "我的主题",
   "name_vi": "Chủ đề của tôi",
   "author": "YourName",
   "version": "1.0.0",
   "appearance": "auto",
-  "description": "A short theme description.",
+  "description": "Dual-mode global theme for ZolaRK.",
   "bubble": {
     "capInsets": [18, 22, 18, 22],
     "senderTextColor": ["#FFFFFF", "#FFFFFF"],
@@ -58,104 +66,128 @@ Use the field names and nesting shown below. The reference configs use snow and 
   },
   "blacklistViewControllers": []
 }
-~~~
+```
 
-## 3. colors.json
+- Set `"useGlobalFallback": true` in lightweight themes if you only supply `images/chat_bg@3x.jpg` (or `home_bg`) and want other tabs to reuse it automatically.
 
-Color values can be a single hex string or a two-value array in [light, dark] order. Keep the four groups global, navbar, tabbar, and bubble.
+### `colors.json`
 
-~~~json
+Every value accepts either a single hex string (`"#FFFFFF"`) or a `[light, dark]` pair:
+
+```json
 {
   "global": {
-    "accent": ["#D32F2F", "#E54848"],
-    "secondaryAccent": ["#2E7D32", "#43A047"],
-    "gold": ["#D4AF37", "#F2D16B"],
-    "background": ["#F5F9FD", "#0C182B"],
-    "surface": ["#FFFFFF", "#152338"],
+    "accent": ["#1A56B8", "#38C8FF"],
+    "secondaryAccent": ["#C89428", "#F2C957"],
+    "gold": ["#C89428", "#F2C957"],
+    "background": ["#F5F7FC", "#0D1322"],
+    "surface": ["#FFFFFF", "#161E32"],
     "text_primary": ["#1A222C", "#F4F7FA"],
-    "text_secondary": ["#5F6E7D", "#A9B8C8"]
+    "text_secondary": ["#5F6E7D", "#A0AEC0"]
   },
   "navbar": {
-    "icon": ["#2E7D32", "#F2D16B"],
+    "icon": ["#1A56B8", "#F2C957"],
     "title": ["#1B2632", "#F8FAFC"]
   },
   "tabbar": {
-    "icon_selected": ["#D32F2F", "#EF5350"],
-    "icon_normal": ["#2E7D32", "#88C999"],
-    "badge_background": ["#D32F2F", "#D32F2F"],
+    "icon_selected": ["#1A56B8", "#38C8FF"],
+    "icon_normal": ["#5B6880", "#9AA5B4"],
+    "badge_background": ["#D9381E", "#E5482E"],
     "badge_text": "#FFFFFF"
   },
   "bubble": {
     "me_text": ["#FFFFFF", "#FFFFFF"],
-    "me_link": ["#FFF1C1", "#FFF1C1"],
+    "me_link": ["#FFE896", "#8CF2FF"],
     "other_text": ["#1C1E21", "#F5F7FA"]
   }
 }
-~~~
+```
 
-## 4. Image preparation
+---
 
-| Asset | Quantity | Reference specification |
-|---|---:|---|
-| Page backgrounds | 12 | 1179×2556, RGB PNG |
-| Launch image | 1 | 1179×2556, RGB PNG |
-| Chat bubbles | 8 | 240×180, RGBA PNG |
-| Cover | 1 | 600×780, RGB PNG |
-| Icons | 129 | Use each file's dimensions in the manifest |
+## 4. Asset Specifications & Bubble Contrast Rules
 
-Keep the central area of page backgrounds uncluttered so messages remain readable. Preserve transparency and bubble edges. The exact bubble filenames and all icon filenames are listed in the manifest.
+| Asset | Core Count | Recommended Spec | Notes |
+| --- | ---: | --- | --- |
+| Cover (`cover.png`) | 1 | `600×780`, PNG/JPG | Card thumbnail in Theme Manager |
+| Launch (`images/launch_logo@3x.*`) | 1 | `1179×2556`, PNG/JPG | Full-bleed splash screen |
+| Page Backgrounds (`images/*_bg@3x.*`) | 12 *(+4 opt.)* | `1179×2556`, PNG/JPG | 6 core pages (`home`, `contacts`, `discover`, `timeline`, `me`, `chat`) × Light/Dark; optional `settings_bg` & `profile_header_bg` (`1179×720`) |
+| Chat Bubbles (`images/bubble_*@3x.png`) | 8 | `240×180` or `198×144`, RGBA PNG | `bubble_me` / `bubble_other` × Normal/`_hl` × Light/`_dark` |
+| Icons (`icon/*@3x.png`) | 129 *(+1 opt.)* | `48` / `72` / `84` / `96` / `144` px RGBA PNG | Full-color supported; see [ASSET_REFERENCE.md](../spec/ASSET_REFERENCE.md) |
 
-## 5. Manual DIY workflow
+### Readability & Bubble Luminance Guards
 
-1. Create a theme folder with config.json, colors.json, images/, and icon/ at its root.
-2. Use the manifest to copy the exact file names. Replace only the artwork you want to customize; keep every required file in place.
-3. Edit theme metadata, colors, bubble text colors, capInsets, and particle settings.
-4. Run the validator and fix every missing, extra, or incorrectly sized asset it reports.
-5. Package the folder as a flat-root ZIP.
+- **Backgrounds**: Keep the middle reading band soft (Light mode target luminance `~0.76–0.85` for black text; Dark mode `~0.14–0.24` for white text).
+- **Bubbles**: ZolaRK measures the center `40%×40%` perceived luminance (`0.0–1.0`) and skips unreadable bubbles:
+  - `bubble_other` (Light): **must be `>= 0.45`** (recommended `>= 0.56`, paired with dark text).
+  - `bubble_other_dark` (Dark): **must be `< 0.58`** (recommended `< 0.45`, paired with white text).
+  - `bubble_me_dark` (Dark): **must be `< 0.68`** (recommended `< 0.56`, paired with white text).
 
-<a id="ai-assisted-theme-generation"></a>
-## 6. AI-assisted theme generation
+---
 
-Give your coding assistant your source images, a working theme folder, and the manifest. Use this prompt:
+## 5. Manual Lightweight DIY Workflow
 
-~~~text
-Create a ZolaRK Global Theme Engine theme using the supplied assets and
-spec/theme_file_manifest.json as the exact source of truth.
+1. Copy `config.json` and `colors.json` from `templates/christmas/` or `templates/newyear_2027/` into a new folder `MyTheme/`.
+2. Update `themeId`, `name`, `name_zh`, `name_vi`, `author`, and `particle.type`.
+3. Drop only the assets you want to customize (for example `images/chat_bg@3x.jpg`, `images/chat_bg_dark@3x.jpg`, and the 10 bottom tab icons `icon/tab_*@3x.png` from [ASSET_REFERENCE.md](../spec/ASSET_REFERENCE.md)).
+4. Validate (default mode checks structure & quality without requiring all 129 icons):
+   ```bash
+   python tools/validate_theme.py MyTheme
+   ```
+5. Package into a flat-root ZIP:
+   ```bash
+   python tools/pack_theme.py MyTheme --output dist/MyTheme.zip
+   ```
 
-Preserve every required path and filename. Do not invent, rename, or omit
-assets. Generate or adapt config.json and colors.json using the documented
-field names. Prepare light/dark backgrounds, all eight bubbles, and all icons.
+---
 
-Run tools/validate_theme.py on the finished folder. Fix every reported issue,
-then run tools/pack_theme.py to create a flat-root ZIP. Show a preview sheet
-and summarize the validation result.
-~~~
+<a id="ai-theme-generation"></a>
+## 6. AI-Assisted Theme Generation
 
-## 7. Validate, package, and import
+### Prompt A — Procedural Theme (Code-Drawn via Python/Pillow)
 
-Install the dependency:
+```text
+Create a complete dual-mode (Light & Dark) ZolaRK Global Theme Engine pack for the theme "<YOUR THEME CONCEPT, e.g. Cyber Neon / Sakura Spring>".
 
-~~~bash
+Rules:
+1. Follow spec/theme_file_manifest.json and spec/zalo_alias_map.json strictly (153 core files: config.json, colors.json, cover.png, launch_logo, 6 Light + 6 Dark page backgrounds, 8 RGBA 9-slice bubbles, and all 129 RGBA icons).
+2. Keep Light backgrounds soft in the middle band (luminance 0.76–0.85 for dark text) and Dark backgrounds rich but readable (luminance 0.14–0.24 for white text).
+3. Render bubbles and icons at 3x–4x supersampling then LANCZOS downscale. Ensure bubble center luminance passes engine guards (bubble_other Light >= 0.56, bubble_other_dark < 0.45, bubble_me Dark < 0.56). Give *_active tab/lock icons a clear luminous highlight.
+4. Set particle.type to "snow", "confetti", or "none" only. Do not include tabbar_bg or navbar_bg.
+5. Run `python tools/validate_theme.py <theme_dir> --strict`, fix every error, then run `python tools/pack_theme.py <theme_dir> --strict --output dist/<ThemeName>.zip`. Generate a preview contact sheet and report validation results.
+```
+
+### Prompt B — Custom Posters & Game / Artwork Asset Pack
+
+```text
+Build a 100%-coverage dual-mode ZolaRK Global Theme Engine pack using my supplied HD posters/wallpapers and PNG item/equipment/character icons.
+
+Rules:
+1. Never draw geometric placeholder shapes or letter tiles — every background must use my supplied posters, and all 129 icons in spec/theme_file_manifest.json + spec/zalo_alias_map.json must use real supplied PNG artwork.
+2. Smart-crop posters to 1179×2556 (.jpg quality 88 to stay well under the 64 MB limit): keep launch_logo sharp; add a smooth mid-band frost veil for Light pages (center luminance 0.78–0.85) and a dark vignette for Dark pages (center luminance 0.15–0.22).
+3. Frame all icons in full original color (ZolaRK protects AlwaysOriginal rendering) with crisp contrast on both Light & Dark backgrounds, and add a glowing active frame/badge to all *_active icons.
+4. Create 8 matching RGBA HUD chat bubbles (capInsets [18, 22, 18, 22]) that strictly pass the engine luminance guards.
+5. Run `python tools/validate_theme.py <theme_dir> --strict` and `python tools/pack_theme.py <theme_dir> --strict --output dist/<ThemeName>.zip`, and output a visual QA preview sheet showing Light/Dark backgrounds with simulated text, bubbles, and the full icon grid.
+```
+
+---
+
+## 7. Validate, Package & Import
+
+```bash
 python -m pip install Pillow
-~~~
 
-Validate your folder:
+# Default mode (supports lightweight & full themes)
+python tools/validate_theme.py path/to/MyTheme
 
-~~~bash
-python tools/validate_theme.py path/to/theme-folder
-~~~
+# Strict mode (requires 100% of the 153 core manifest files)
+python tools/validate_theme.py path/to/MyTheme --strict
 
-Create the ZIP:
+# Build flat-root ZIP (add --strict for full-coverage enforcement)
+python tools/pack_theme.py path/to/MyTheme --output dist/MyTheme.zip
+```
 
-~~~bash
-python tools/pack_theme.py path/to/theme-folder --output dist/MyTheme.zip
-~~~
-
-Then open **ZolaRK Settings → Themes & Appearance → Import Theme** and select the ZIP.
-
-## 8. ZIP packaging rules
-
-- Keep config.json, colors.json, cover.png, images/, and icon/ directly at the ZIP root.
-- Use forward slashes in archive paths.
-- Do not include an extra enclosing theme folder, __MACOSX, .DS_Store, absolute paths, parent-directory paths, or symbolic links.
-- The validator checks exact filenames and image specifications from the manifest.
+**ZIP packaging rules**:
+- `config.json`, `colors.json`, `cover.png`, `images/`, and `icon/` must sit directly at the ZIP root (no outer wrapper folder).
+- Use forward slashes `/`; exclude `__MACOSX`, `.DS_Store`, `Thumbs.db`, symlinks, and `..` paths; keep uncompressed total under **64 MB**.
+- Import on iOS via **ZolaRK Settings → Appearance & Themes → Global Themes → Import Theme**.

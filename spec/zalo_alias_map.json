@@ -1,0 +1,1694 @@
+{
+  "schema": "zolark.theme.alias_map/1",
+  "description": "Authoritative mapping between ZolaRK canonical theme asset filenames and native Zalo resource aliases.",
+  "supported_extensions": [
+    "png",
+    "jpg",
+    "jpeg",
+    "pdf"
+  ],
+  "dark_variant_rule": "Append _dark before @3x (for example images/chat_bg_dark@3x.png or icon/nav_search_dark@3x.png). Dark mode falls back to the light file for icons and page backgrounds, but bubbles strictly require a matching dark file.",
+  "rendering_note": "All theme icons are rendered in full original color (AlwaysOriginal) with automatic anti-tinting protection, so colorful game gear or painted artwork can be used directly.",
+  "token_counts": {
+    "backgrounds_core": 6,
+    "backgrounds_optional": 2,
+    "launch": 1,
+    "bubbles": 4,
+    "icons_core": 129,
+    "icons_optional": 1,
+    "total_tokens": 143
+  },
+  "tokens": {
+    "launch_logo": {
+      "category": "launch",
+      "apply": "view",
+      "recommended_px_3x": "1179x2556",
+      "supports_dark_variant": false,
+      "zalo_aliases": [
+        "launch_bg",
+        "logo_splash_screen",
+        "logo_splash_screen2"
+      ]
+    },
+    "home_bg": {
+      "category": "background",
+      "apply": "view",
+      "recommended_px_3x": "1179x2556",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "page_messages_bg"
+      ]
+    },
+    "contacts_bg": {
+      "category": "background",
+      "apply": "view",
+      "recommended_px_3x": "1179x2556",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "page_contacts_bg"
+      ]
+    },
+    "discover_bg": {
+      "category": "background",
+      "apply": "view",
+      "recommended_px_3x": "1179x2556",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "page_discover_bg"
+      ]
+    },
+    "timeline_bg": {
+      "category": "background",
+      "apply": "view",
+      "recommended_px_3x": "1179x2556",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "page_timeline_bg",
+        "bgfeed_default"
+      ]
+    },
+    "me_bg": {
+      "category": "background",
+      "apply": "view",
+      "recommended_px_3x": "1179x2556",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "page_me_bg"
+      ]
+    },
+    "chat_bg": {
+      "category": "background",
+      "apply": "view",
+      "recommended_px_3x": "1179x2556",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "chat_bg",
+        "chat_background",
+        "bgCSC_Background"
+      ]
+    },
+    "settings_bg": {
+      "category": "background_optional",
+      "apply": "view",
+      "recommended_px_3x": "1179x2556",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "page_settings_bg"
+      ]
+    },
+    "profile_header_bg": {
+      "category": "background_optional",
+      "apply": "view",
+      "recommended_px_3x": "1179x720",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "profile_header_bg",
+        "bg_profile_form"
+      ]
+    },
+    "bubble_me": {
+      "category": "bubble",
+      "apply": "view",
+      "recommended_px_3x": "240x180",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "bubble_sender",
+        "bgCSC_SenderBubble_Normal",
+        "bubble_right"
+      ]
+    },
+    "bubble_me_hl": {
+      "category": "bubble",
+      "apply": "view",
+      "recommended_px_3x": "240x180",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "bubble_sender_hl"
+      ]
+    },
+    "bubble_other": {
+      "category": "bubble",
+      "apply": "view",
+      "recommended_px_3x": "240x180",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "bubble_receiver",
+        "bgCSC_ReceivedBubble_Normal",
+        "bubble_left"
+      ]
+    },
+    "bubble_other_hl": {
+      "category": "bubble",
+      "apply": "view",
+      "recommended_px_3x": "240x180",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "bubble_receiver_hl"
+      ]
+    },
+    "tab_chat": {
+      "category": "bottom_tabbar",
+      "description": "Messages tab (normal)",
+      "apply": "view",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "tabbar_messages",
+        "tabbar_button_message",
+        "icn_new_chat_main_tab"
+      ]
+    },
+    "tab_chat_active": {
+      "category": "bottom_tabbar",
+      "description": "Messages tab (selected)",
+      "apply": "view",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "tabbar_messages_hl",
+        "tabbar_button_message_selected",
+        "icn_new_chat_main_tab_selected"
+      ]
+    },
+    "tab_contacts": {
+      "category": "bottom_tabbar",
+      "description": "Contacts tab (normal)",
+      "apply": "view",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "tabbar_contacts",
+        "tabbar_button_contact"
+      ]
+    },
+    "tab_contacts_active": {
+      "category": "bottom_tabbar",
+      "description": "Contacts tab (selected)",
+      "apply": "view",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "tabbar_contacts_hl",
+        "tabbar_button_contact_selected"
+      ]
+    },
+    "tab_discover": {
+      "category": "bottom_tabbar",
+      "description": "Discovery tab (normal)",
+      "apply": "view",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "tabbar_discover",
+        "tabbar_button_discover"
+      ]
+    },
+    "tab_discover_active": {
+      "category": "bottom_tabbar",
+      "description": "Discovery tab (selected)",
+      "apply": "view",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "tabbar_discover_hl",
+        "tabbar_button_discover_selected"
+      ]
+    },
+    "tab_timeline": {
+      "category": "bottom_tabbar",
+      "description": "Diary / Timeline tab (normal)",
+      "apply": "view",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "tabbar_timeline",
+        "tabbar_button_timeline"
+      ]
+    },
+    "tab_timeline_active": {
+      "category": "bottom_tabbar",
+      "description": "Diary / Timeline tab (selected)",
+      "apply": "view",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "tabbar_timeline_hl",
+        "tabbar_button_timeline_selected"
+      ]
+    },
+    "tab_me": {
+      "category": "bottom_tabbar",
+      "description": "Me / Profile tab (normal)",
+      "apply": "view",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "tabbar_me",
+        "tabbar_button_me"
+      ]
+    },
+    "tab_me_active": {
+      "category": "bottom_tabbar",
+      "description": "Me / Profile tab (selected)",
+      "apply": "view",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "tabbar_me_hl",
+        "tabbar_button_me_selected"
+      ]
+    },
+    "tab_more": {
+      "category": "bottom_tabbar",
+      "description": "More tab (optional layout)",
+      "apply": "view",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "tabbar_button_more"
+      ]
+    },
+    "tab_more_active": {
+      "category": "bottom_tabbar",
+      "description": "More tab (selected)",
+      "apply": "view",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "tabbar_button_more_selected"
+      ]
+    },
+    "tab_group": {
+      "category": "bottom_tabbar",
+      "description": "Group tab (optional layout)",
+      "apply": "view",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "tabbar_button_group"
+      ]
+    },
+    "tab_group_active": {
+      "category": "bottom_tabbar",
+      "description": "Group tab (selected)",
+      "apply": "view",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "tabbar_button_group_selected"
+      ]
+    },
+    "nav_back": {
+      "category": "top_navbar_and_quick_menu",
+      "description": "Back button",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "nav_back",
+        "ui40_icn_navigation_button_back",
+        "ui40_icn_navigation_button_back_selected",
+        "ui40_icn_navigation_button_back_black_normal",
+        "ui40_icn_navigation_button_back_black_selected",
+        "zds_ic_chevron_left_line_24",
+        "header_back_arrow",
+        "ic_arrow_back",
+        "ic_back",
+        "header_back_button"
+      ]
+    },
+    "nav_close": {
+      "category": "top_navbar_and_quick_menu",
+      "description": "Close / dismiss button",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_close_line_24",
+        "zds_ic_close_line_16",
+        "zds_ic_close_circle_solid_16",
+        "ic_close",
+        "ic_closecircle",
+        "icnFormClose",
+        "icnToolbarClose3",
+        "ico_close_mp3_player",
+        "zch_ic_close_line_16"
+      ]
+    },
+    "nav_search": {
+      "category": "top_navbar_and_quick_menu",
+      "description": "Search icon",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "nav_search",
+        "ui40_icn_navigation_button_search",
+        "ui40_icn_navigation_button_search_selected",
+        "ui40_icn_navigation_button_search_hidden",
+        "icn_navigation_button_search",
+        "icn_navigation_button_search_selected",
+        "zds_ic_search_line_24",
+        "zds_ic_search_line_16",
+        "navigation_bar_button_search",
+        "ic_search",
+        "icn_searchbar"
+      ]
+    },
+    "nav_add": {
+      "category": "top_navbar_and_quick_menu",
+      "description": "Top-right '+' button",
+      "apply": "imageNamed",
+      "recommended_px_3x": "48x48",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "nav_add",
+        "zds_ic_plus_line_16",
+        "zds_ic_plus_line_24",
+        "zds_ic_plus_circle_line_24",
+        "navigation_bar_button_plus",
+        "navigation_bar_button_add_friend"
+      ]
+    },
+    "nav_qr": {
+      "category": "top_navbar_and_quick_menu",
+      "description": "QR scanner button",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "nav_qr",
+        "ui40_icn_navigation_qrcode",
+        "ui40_icn_navigation_qrcode_selected",
+        "zds_ic_qr_scan_line_24",
+        "zds_ic_qr_line_24",
+        "navigation_bar_button_qr",
+        "header_qr_button"
+      ]
+    },
+    "nav_settings": {
+      "category": "top_navbar_and_quick_menu",
+      "description": "Settings gear button",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "nav_settings",
+        "ui40_icn_navigation_button_setting",
+        "ui40_icn_navigation_button_setting_selected",
+        "icnNavigationButtonSetting",
+        "icnNavigationButtonSettingSelected",
+        "zds_ic_setting_line_24",
+        "navigation_bar_button_setting",
+        "ic_settings"
+      ]
+    },
+    "nav_more": {
+      "category": "top_navbar_and_quick_menu",
+      "description": "More ('...') button",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "nav_more",
+        "zds_ic_more_horizontal_line_24",
+        "zds_ic_more_horizontal_solid_24",
+        "ic_more_horiz",
+        "ic_more_vert",
+        "icn_more_gray"
+      ]
+    },
+    "nav_notify": {
+      "category": "top_navbar_and_quick_menu",
+      "description": "Notifications bell",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "ui40_icn_navigation_button_notify"
+      ]
+    },
+    "nav_post_feed": {
+      "category": "top_navbar_and_quick_menu",
+      "description": "Post to Diary / Timeline button",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "ui40_icn_navigation_button_postfeed",
+        "ui40_icn_navigation_button_postfeed_selected"
+      ]
+    },
+    "nav_group_manager": {
+      "category": "top_navbar_and_quick_menu",
+      "description": "Group manager icon",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "navigation_bar_button_group_manager"
+      ]
+    },
+    "nav_shadow": {
+      "category": "top_navbar_and_quick_menu",
+      "description": "Navigation bar shadow (optional)",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "nav_bar_shadow"
+      ]
+    },
+    "menu_create_group": {
+      "category": "top_navbar_and_quick_menu",
+      "description": "'+' Menu: Create group",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_members_line_24",
+        "zds_ic_members_solid_16"
+      ]
+    },
+    "menu_calendar": {
+      "category": "top_navbar_and_quick_menu",
+      "description": "'+' Menu: Zalo Calendar",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_calendar_line_24",
+        "icn_calendar_empty_event"
+      ]
+    },
+    "menu_group_call": {
+      "category": "top_navbar_and_quick_menu",
+      "description": "'+' Menu: Group video call",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_video_line_24",
+        "zds_ic_video_solid_24"
+      ]
+    },
+    "menu_devices": {
+      "category": "top_navbar_and_quick_menu",
+      "description": "'+' Menu: Logged-in devices",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_device_unknown_line_24"
+      ]
+    },
+    "chat_header_call": {
+      "category": "chat_header_and_input",
+      "description": "Voice call button",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "chat_call",
+        "ui40_icn_theme_navigation_button_call",
+        "ui40_icn_theme_navigation_button_call_selected",
+        "ui40_icn_navigation_button_call"
+      ]
+    },
+    "chat_header_video": {
+      "category": "chat_header_and_input",
+      "description": "Video call button",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "chat_video",
+        "ui40_icn_theme_navigation_button_videocall",
+        "ui40_icn_theme_navigation_button_videocall_selected",
+        "ui40_icn_navigation_button_videocall"
+      ]
+    },
+    "chat_header_menu": {
+      "category": "chat_header_and_input",
+      "description": "Chat options / right drawer menu",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "chat_menu",
+        "icnRightmenuNavigation",
+        "ui40_icn_navigation_button_menu_black"
+      ]
+    },
+    "chat_info_classify": {
+      "category": "chat_header_and_input",
+      "description": "Chat info: Label & classify",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "ic_category_line_24",
+        "zds_ic_category_line_24",
+        "zds_ic_tag_horizontal_line_24",
+        "zds_ic_tag_horizontal_solid_16",
+        "zds_ic_tag_horizontal_solid_24",
+        "zds_ic_multi_tag_horizontal_line_24",
+        "zds_ic_multi_tag_horizontal_solid_16",
+        "zds_ic_tag_line_16",
+        "zds_ic_tag_solid_16",
+        "zds_ic_untag_line_24",
+        "zds_ic_filter_line_24",
+        "zds_ic_reorder_solid_24",
+        "zds_ic_list_1_line_24",
+        "icon_sort_group"
+      ]
+    },
+    "input_send": {
+      "category": "chat_header_and_input",
+      "description": "Send message button",
+      "apply": "imageNamed",
+      "recommended_px_3x": "84x84",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "chat_send",
+        "btnSend",
+        "btnSendDisable",
+        "zds_ic_send_solid_24",
+        "photo_button_send",
+        "photo_button_send_disable",
+        "btn_CSC_InputSend"
+      ]
+    },
+    "input_voice": {
+      "category": "chat_header_and_input",
+      "description": "Voice message mic button",
+      "apply": "imageNamed",
+      "recommended_px_3x": "84x84",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "chat_voice",
+        "zds_oic_mic_line_26",
+        "zds_oic_mic_solid_26",
+        "zds_ic_mic_solid_24",
+        "btn_CSC_InputVoice",
+        "chat_voice_record"
+      ]
+    },
+    "input_photo": {
+      "category": "chat_header_and_input",
+      "description": "Photo gallery picker button",
+      "apply": "imageNamed",
+      "recommended_px_3x": "84x84",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "chat_photo",
+        "addPhoto",
+        "addPhotoActive",
+        "zds_ic_gallery_line_24",
+        "icnCscNewphoto",
+        "zds_ic_photo_solid_16",
+        "btn_CSC_InputPhoto",
+        "chat_send_photo"
+      ]
+    },
+    "input_more": {
+      "category": "chat_header_and_input",
+      "description": "More ('+') attachment drawer toggle",
+      "apply": "imageNamed",
+      "recommended_px_3x": "84x84",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "chat_more",
+        "icnTextboxPlusAttach",
+        "icnTextboxPlusAttachActive",
+        "btn_CSC_InputMore"
+      ]
+    },
+    "input_sticker": {
+      "category": "chat_header_and_input",
+      "description": "Emoji & Sticker panel button",
+      "apply": "imageNamed",
+      "recommended_px_3x": "84x84",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "chat_emoji",
+        "icn_emoji",
+        "chat_icon_emoticon",
+        "more_sticker_icon",
+        "sticker_store_button",
+        "zds_ic_sticker_line_24",
+        "zds_ic_sticker_solid_24",
+        "chat_icon_sticker",
+        "chat_sticker"
+      ]
+    },
+    "input_gif": {
+      "category": "chat_header_and_input",
+      "description": "GIF picker button",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_gif_line_24"
+      ]
+    },
+    "input_keyboard": {
+      "category": "chat_header_and_input",
+      "description": "Switch back to keyboard button",
+      "apply": "imageNamed",
+      "recommended_px_3x": "84x84",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "icnToolbarKeyboard",
+        "ic_keyboard"
+      ]
+    },
+    "attach_location": {
+      "category": "chat_attachment_drawer",
+      "description": "Share location",
+      "apply": "imageNamed",
+      "recommended_px_3x": "144x144",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "icnToolbarMoreLocation"
+      ]
+    },
+    "attach_document": {
+      "category": "chat_attachment_drawer",
+      "description": "Send file / document",
+      "apply": "imageNamed",
+      "recommended_px_3x": "144x144",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "icnToolbarMoreDocument",
+        "zds_ic_file_line_24"
+      ]
+    },
+    "attach_camera": {
+      "category": "chat_attachment_drawer",
+      "description": "Open camera",
+      "apply": "imageNamed",
+      "recommended_px_3x": "96x96",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "icn_grid_menu_open_camera_photo",
+        "icn_grallery_open_camera_photo"
+      ]
+    },
+    "attach_media_store": {
+      "category": "chat_attachment_drawer",
+      "description": "Media store",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "ic_kho_media_message"
+      ]
+    },
+    "attach_trending": {
+      "category": "chat_attachment_drawer",
+      "description": "Trending / hot",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_fire_line_24"
+      ]
+    },
+    "attach_reminder": {
+      "category": "chat_attachment_drawer",
+      "description": "Create reminder",
+      "apply": "imageNamed",
+      "recommended_px_3x": "144x144",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "icnToolbarMoreReminder",
+        "zds_ic_clock_1_line_24"
+      ]
+    },
+    "attach_quick_message": {
+      "category": "chat_attachment_drawer",
+      "description": "Quick message template",
+      "apply": "imageNamed",
+      "recommended_px_3x": "144x144",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "quick_message_icn_attach",
+        "zds_ic_quick_reply_line_24"
+      ]
+    },
+    "attach_contact": {
+      "category": "chat_attachment_drawer",
+      "description": "Share contact card",
+      "apply": "imageNamed",
+      "recommended_px_3x": "144x144",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "icnToolbarMoreSharecontact"
+      ]
+    },
+    "attach_gif": {
+      "category": "chat_attachment_drawer",
+      "description": "Send GIF",
+      "apply": "imageNamed",
+      "recommended_px_3x": "144x144",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "icn_toolbar_more_gif"
+      ]
+    },
+    "attach_doodle": {
+      "category": "chat_attachment_drawer",
+      "description": "Doodle / drawing",
+      "apply": "imageNamed",
+      "recommended_px_3x": "144x144",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "icnToolbarMoreDoodle"
+      ]
+    },
+    "attach_typo": {
+      "category": "chat_attachment_drawer",
+      "description": "Styled text / Typo",
+      "apply": "imageNamed",
+      "recommended_px_3x": "144x144",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "icnToolbarMoreTypo"
+      ]
+    },
+    "attach_poll": {
+      "category": "chat_attachment_drawer",
+      "description": "Create poll",
+      "apply": "imageNamed",
+      "recommended_px_3x": "144x144",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "icnToolbarMorePoll",
+        "zds_ic_poll_line_24"
+      ]
+    },
+    "attach_my_documents": {
+      "category": "chat_attachment_drawer",
+      "description": "My Documents / My Cloud",
+      "apply": "imageNamed",
+      "recommended_px_3x": "144x144",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_cic_my_documents_container_56",
+        "zds_cic_my_cloud_container_56",
+        "zds_cic_zcloud_container_56",
+        "ic_my_documents_container_56",
+        "ic_my_cloud_container_56",
+        "ic_zcloud_container_56"
+      ]
+    },
+    "msg_action_reply": {
+      "category": "message_long_press_menu",
+      "description": "Reply / quote",
+      "apply": "imageNamed",
+      "recommended_px_3x": "96x96",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_reply_line_32",
+        "icn_csc_reply",
+        "zds_ic_quote_left_solid_16"
+      ]
+    },
+    "msg_action_forward": {
+      "category": "message_long_press_menu",
+      "description": "Forward / share",
+      "apply": "imageNamed",
+      "recommended_px_3x": "96x96",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_share_line_32",
+        "zds_ic_share_line_24",
+        "zds_ic_share_line_16",
+        "ui40_chat_button_share"
+      ]
+    },
+    "msg_action_copy": {
+      "category": "message_long_press_menu",
+      "description": "Copy text",
+      "apply": "imageNamed",
+      "recommended_px_3x": "96x96",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_copy_line_32",
+        "zds_ic_copy_line_24"
+      ]
+    },
+    "msg_action_pin": {
+      "category": "message_long_press_menu",
+      "description": "Pin / unpin message",
+      "apply": "imageNamed",
+      "recommended_px_3x": "96x96",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_pin_line_32",
+        "zds_ic_unpin_line_32",
+        "icn_groupboard_editing_header_pin"
+      ]
+    },
+    "msg_action_recall": {
+      "category": "message_long_press_menu",
+      "description": "Recall / unsend",
+      "apply": "imageNamed",
+      "recommended_px_3x": "96x96",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_recall_line_32"
+      ]
+    },
+    "msg_action_delete": {
+      "category": "message_long_press_menu",
+      "description": "Delete message",
+      "apply": "imageNamed",
+      "recommended_px_3x": "96x96",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_delete_line_32",
+        "zds_ic_delete_solid_32",
+        "zds_ic_delete_line_24"
+      ]
+    },
+    "msg_action_multiselect": {
+      "category": "message_long_press_menu",
+      "description": "Multi-select messages",
+      "apply": "imageNamed",
+      "recommended_px_3x": "96x96",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_bubble_multiselect_line_32",
+        "zds_ic_bubble_multiselect_line_24"
+      ]
+    },
+    "msg_action_download": {
+      "category": "message_long_press_menu",
+      "description": "Save / download media",
+      "apply": "imageNamed",
+      "recommended_px_3x": "96x96",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_download_line_32",
+        "zds_ic_download_line_24"
+      ]
+    },
+    "msg_action_info": {
+      "category": "message_long_press_menu",
+      "description": "Message details / info",
+      "apply": "imageNamed",
+      "recommended_px_3x": "96x96",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_info_circle_line_32",
+        "ui40_chat_icon_info"
+      ]
+    },
+    "msg_action_edit": {
+      "category": "message_long_press_menu",
+      "description": "Edit text",
+      "apply": "imageNamed",
+      "recommended_px_3x": "96x96",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_edit_text_line_32"
+      ]
+    },
+    "msg_action_quick_reply": {
+      "category": "message_long_press_menu",
+      "description": "Create quick reply",
+      "apply": "imageNamed",
+      "recommended_px_3x": "96x96",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_create_quick_reply_line_32"
+      ]
+    },
+    "msg_action_reminder": {
+      "category": "message_long_press_menu",
+      "description": "Set reminder from message",
+      "apply": "imageNamed",
+      "recommended_px_3x": "96x96",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_clock_1_line_32"
+      ]
+    },
+    "msg_action_translate": {
+      "category": "message_long_press_menu",
+      "description": "Translate message",
+      "apply": "imageNamed",
+      "recommended_px_3x": "96x96",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_translator_line_32"
+      ]
+    },
+    "msg_action_speak": {
+      "category": "message_long_press_menu",
+      "description": "Read aloud / speaker",
+      "apply": "imageNamed",
+      "recommended_px_3x": "96x96",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_speaker_line_32",
+        "zds_ic_speaker_solid_24",
+        "zds_ic_off_speaker_solid_24"
+      ]
+    },
+    "msg_action_resend": {
+      "category": "message_long_press_menu",
+      "description": "Resend failed message",
+      "apply": "imageNamed",
+      "recommended_px_3x": "96x96",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "ui40_chat_button_resend",
+        "zds_ic_retry_line_16"
+      ]
+    },
+    "action_edit": {
+      "category": "message_long_press_menu",
+      "description": "Inline edit action",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_edit_text_line_24",
+        "zds_ic_edit_text_solid_24",
+        "zds_ic_edit_text_line_16"
+      ]
+    },
+    "action_translate": {
+      "category": "message_long_press_menu",
+      "description": "Inline translate action",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_translator_line_24"
+      ]
+    },
+    "msg_status_sending": {
+      "category": "message_status_media_and_timeline",
+      "description": "Status: Sending",
+      "apply": "imageNamed",
+      "recommended_px_3x": "48x48",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "btn_CSC_MessageItemStatusSending",
+        "icn_bubblechat_sending"
+      ]
+    },
+    "msg_status_sent": {
+      "category": "message_status_media_and_timeline",
+      "description": "Status: Sent",
+      "apply": "imageNamed",
+      "recommended_px_3x": "48x48",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "new_UI4_csc_icon_chat_status_sent",
+        "btn_CSC_MessageItemStatusSent"
+      ]
+    },
+    "msg_status_received": {
+      "category": "message_status_media_and_timeline",
+      "description": "Status: Delivered / Received",
+      "apply": "imageNamed",
+      "recommended_px_3x": "48x48",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "new_UI4_csc_icon_chat_status_received",
+        "btn_CSC_MessageItemStatusReceived"
+      ]
+    },
+    "msg_status_seen": {
+      "category": "message_status_media_and_timeline",
+      "description": "Status: Seen",
+      "apply": "imageNamed",
+      "recommended_px_3x": "48x48",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "btn_CSC_MessageItemStatusSeen"
+      ]
+    },
+    "msg_status_failed": {
+      "category": "message_status_media_and_timeline",
+      "description": "Status: Send failed",
+      "apply": "imageNamed",
+      "recommended_px_3x": "48x48",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "chat-send-fail",
+        "btn_CSC_MessageItemStatusUnsent"
+      ]
+    },
+    "msg_react_heart": {
+      "category": "message_status_media_and_timeline",
+      "description": "Default heart reaction",
+      "apply": "imageNamed",
+      "recommended_px_3x": "48x48",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "icnReactDefault"
+      ]
+    },
+    "media_play": {
+      "category": "message_status_media_and_timeline",
+      "description": "Audio / video play button",
+      "apply": "imageNamed",
+      "recommended_px_3x": "96x96",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "btn_play_mp3_player",
+        "zds_ic_play_solid_24",
+        "zds_ic_play_solid_16",
+        "chat_video_btn_play",
+        "icn_post_play_video"
+      ]
+    },
+    "media_pause": {
+      "category": "message_status_media_and_timeline",
+      "description": "Audio / video pause button",
+      "apply": "imageNamed",
+      "recommended_px_3x": "96x96",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "btn_pause_mp3_player"
+      ]
+    },
+    "timeline_like": {
+      "category": "message_status_media_and_timeline",
+      "description": "Diary post like",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "timeline_like",
+        "zds_ic_heart_line_24"
+      ]
+    },
+    "timeline_comment": {
+      "category": "message_status_media_and_timeline",
+      "description": "Diary post comment",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "timeline_comment",
+        "zds_ic_comment_line_24"
+      ]
+    },
+    "contacts_add_friend": {
+      "category": "message_status_media_and_timeline",
+      "description": "Contacts: Add friend",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "contact_new_friend",
+        "zds_ic_add_user_line_24",
+        "zds_ic_add_member_line_24",
+        "avatar_addfriend_normal",
+        "btn_CSC_ContactAddFriend"
+      ]
+    },
+    "contacts_group": {
+      "category": "message_status_media_and_timeline",
+      "description": "Contacts: Groups",
+      "apply": "imageNamed",
+      "recommended_px_3x": "96x96",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_group_line_32",
+        "zds_ic_group_line_24",
+        "zds_ic_group_solid_16",
+        "zds_ic_group_solid_24",
+        "zds_ic_group_solid_32",
+        "zds_ic_stranger_line_24",
+        "zds_ic_stranger_solid_24",
+        "zds_ic_invitation_line_32"
+      ]
+    },
+    "home_icon_pin": {
+      "category": "inbox_and_common_controls",
+      "description": "Pinned conversation badge",
+      "apply": "imageNamed",
+      "recommended_px_3x": "48x48",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "icon_pin",
+        "zds_ic_pin_solid_16",
+        "icn_msg_pin",
+        "chat_icon_pin"
+      ]
+    },
+    "home_icon_mute": {
+      "category": "inbox_and_common_controls",
+      "description": "Muted conversation badge",
+      "apply": "imageNamed",
+      "recommended_px_3x": "48x48",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "icon_muted",
+        "zds_ic_notif_off_solid_16",
+        "zds_ic_sound_off_solid_24",
+        "chat_icon_mute"
+      ]
+    },
+    "inbox_action_unread": {
+      "category": "inbox_and_common_controls",
+      "description": "Mark unread / read",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_unread_message_line_24",
+        "zds_ic_unread_message_solid_24",
+        "zds_ic_read_message_line_24",
+        "zds_ic_read_message_solid_24"
+      ]
+    },
+    "inbox_action_pin": {
+      "category": "inbox_and_common_controls",
+      "description": "Pin / unpin conversation",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_pin_line_24",
+        "zds_ic_pin_solid_24",
+        "zds_ic_unpin_line_24",
+        "zds_ic_unpin_solid_24",
+        "ic_pin_line_24",
+        "ic_unpin_line_24",
+        "icon_swipe_pin_new",
+        "icon_swipe_unpin_new"
+      ]
+    },
+    "inbox_action_mute": {
+      "category": "inbox_and_common_controls",
+      "description": "Mute / unmute notifications",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_notif_off_line_24",
+        "zds_ic_notif_off_solid_24",
+        "icon_swipe_mute_new",
+        "icon_swipe_unmute_new"
+      ]
+    },
+    "inbox_action_multiselect": {
+      "category": "inbox_and_common_controls",
+      "description": "Select multiple conversations",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_check_circle_line_24",
+        "zds_ic_check_circle_solid_24"
+      ]
+    },
+    "inbox_action_delete": {
+      "category": "inbox_and_common_controls",
+      "description": "Delete conversation",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_delete_solid_24",
+        "icon_swipe_delete",
+        "icon_swipe_delete_new",
+        "ic_delete_line_24"
+      ]
+    },
+    "cell_arrow": {
+      "category": "inbox_and_common_controls",
+      "description": "List disclosure chevron right",
+      "apply": "imageNamed",
+      "recommended_px_3x": "48x48",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "cell_arrow",
+        "icArrowRight",
+        "zds_ic_chevron_right_line_16",
+        "zds_ic_arrow_right_line_24",
+        "ic_arrow_forward"
+      ]
+    },
+    "icon_chevron_down": {
+      "category": "inbox_and_common_controls",
+      "description": "Dropdown chevron down",
+      "apply": "imageNamed",
+      "recommended_px_3x": "48x48",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_chevron_down_line_16",
+        "icn_groupboard_arrow_down",
+        "photo_picker_button_dropdown"
+      ]
+    },
+    "icon_arrow_down": {
+      "category": "inbox_and_common_controls",
+      "description": "Scroll-to-bottom arrow",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_arrow_down_line_24",
+        "ic_chevron_double_down_line_24",
+        "ic_chevron_double_up_line_24"
+      ]
+    },
+    "icon_open_external": {
+      "category": "inbox_and_common_controls",
+      "description": "Open external link",
+      "apply": "imageNamed",
+      "recommended_px_3x": "48x48",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_open_out_app_line_16"
+      ]
+    },
+    "checkbox_on": {
+      "category": "inbox_and_common_controls",
+      "description": "Checkbox selected",
+      "apply": "imageNamed",
+      "recommended_px_3x": "48x48",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "checkbox_on",
+        "zds_ic_check_circle_solid_16",
+        "zds_ic_check_solid_16",
+        "ic_check"
+      ]
+    },
+    "checkbox_off": {
+      "category": "inbox_and_common_controls",
+      "description": "Checkbox unselected",
+      "apply": "imageNamed",
+      "recommended_px_3x": "48x48",
+      "supports_dark_variant": true,
+      "zalo_aliases": []
+    },
+    "me_cloud": {
+      "category": "me_and_settings",
+      "description": "zCloud / Cloud storage",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "me_cloud",
+        "zds_ic_zcloud_line_24",
+        "zds_ic_zcloud_solid_16",
+        "zds_ic_cloud_slash_line_24",
+        "zds_ic_backup_message_line_24",
+        "zds_ic_backup_message_solid_24",
+        "zds_ic_storage_line_24"
+      ]
+    },
+    "me_my_documents": {
+      "category": "me_and_settings",
+      "description": "My Documents",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_my_documents_line_24",
+        "zds_ic_my_documents_line_16",
+        "zds_ic_my_documents_line_32",
+        "zds_ic_my_documents_solid_16",
+        "zds_ic_my_documents_solid_24",
+        "zds_ic_my_documents_solid_32",
+        "zds_ic_my_cloud_line_24",
+        "zds_ic_my_cloud_line_16",
+        "zds_ic_my_cloud_line_32",
+        "zds_ic_my_cloud_solid_16",
+        "zds_ic_my_cloud_solid_24",
+        "zds_ic_my_cloud_solid_32",
+        "ic_home_my_cloud",
+        "ic_zcloud_home"
+      ]
+    },
+    "me_zstyle": {
+      "category": "me_and_settings",
+      "description": "zStyle profile decoration",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "me_zstyle",
+        "zds_ic_zstyle_profile_line_24",
+        "zds_oic_zstyle_frame_decorate_line_24",
+        "zds_oic_zstyle_music_solid_24",
+        "zds_ic_user_profile_music_line_24"
+      ]
+    },
+    "me_qr_wallet": {
+      "category": "me_and_settings",
+      "description": "QR Wallet",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_qr_wallet_line_24"
+      ]
+    },
+    "me_security": {
+      "category": "me_and_settings",
+      "description": "Account & Security",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "me_security",
+        "zds_ic_shield_star_line_24",
+        "zds_ic_shield_line_24",
+        "zds_ic_passcode_line_24"
+      ]
+    },
+    "me_privacy": {
+      "category": "me_and_settings",
+      "description": "Privacy",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "me_privacy",
+        "zds_ic_lock_line_24",
+        "zds_ic_lock_solid_16",
+        "ic_user_privacy",
+        "navigation_button_privacy",
+        "navigation_button_privacy_selected",
+        "icn_native_setting_privacy"
+      ]
+    },
+    "me_business": {
+      "category": "me_and_settings",
+      "description": "Business tools",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_business_suite_line_24"
+      ]
+    },
+    "me_switch_profile": {
+      "category": "me_and_settings",
+      "description": "Switch account / profile",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_switch_users_line_24",
+        "icn_MeTab_SwitchProfile"
+      ]
+    },
+    "settings_account": {
+      "category": "me_and_settings",
+      "description": "Settings: Account",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_user_line_24",
+        "zds_ic_user_status_line_24"
+      ]
+    },
+    "settings_appearance": {
+      "category": "me_and_settings",
+      "description": "Settings: Appearance / Wallpaper",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_wallpaper_line_24"
+      ]
+    },
+    "settings_notifications": {
+      "category": "me_and_settings",
+      "description": "Settings: Notifications",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_notif_line_24",
+        "zds_ic_post_notif_solid_24",
+        "zds_ic_post_notif_solid_16"
+      ]
+    },
+    "settings_messages": {
+      "category": "me_and_settings",
+      "description": "Settings: Messages",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_chat_line_24",
+        "zds_ic_chat_line_16",
+        "icnMsg"
+      ]
+    },
+    "settings_calls": {
+      "category": "me_and_settings",
+      "description": "Settings: Calls",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_call_line_24",
+        "zds_ic_call_line_16",
+        "zds_ic_call_solid_24"
+      ]
+    },
+    "settings_contacts": {
+      "category": "me_and_settings",
+      "description": "Settings: Contacts",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_contact_list_line_24"
+      ]
+    },
+    "settings_timeline": {
+      "category": "me_and_settings",
+      "description": "Settings: Diary / Timeline",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_new_feed_line_24",
+        "zds_ic_post_line_24"
+      ]
+    },
+    "settings_utilities": {
+      "category": "me_and_settings",
+      "description": "Settings: Utilities",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_utility_line_24"
+      ]
+    },
+    "settings_block": {
+      "category": "me_and_settings",
+      "description": "Settings: Blocked list",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_posts_block_line_24",
+        "zds_ic_ban_line_24",
+        "zds_ic_ban_line_32"
+      ]
+    },
+    "settings_hide": {
+      "category": "me_and_settings",
+      "description": "Settings: Hidden chats / posts",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_posts_hide_line_24",
+        "zds_ic_hide_line_24"
+      ]
+    },
+    "settings_about": {
+      "category": "me_and_settings",
+      "description": "Settings: About Zalo",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_info_circle_line_24"
+      ]
+    },
+    "settings_help": {
+      "category": "me_and_settings",
+      "description": "Settings: Help / FAQ",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_help_circle_line_24"
+      ]
+    },
+    "settings_mail": {
+      "category": "me_and_settings",
+      "description": "Settings: Contact / Mail",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_mail_line_24"
+      ]
+    },
+    "settings_warning": {
+      "category": "me_and_settings",
+      "description": "Settings: Warning / Alert",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_warning_line_24",
+        "zds_ic_exclamation_solid_16",
+        "icn_pinboard_warning"
+      ]
+    },
+    "settings_logout": {
+      "category": "me_and_settings",
+      "description": "Settings: Log out",
+      "apply": "imageNamed",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zds_ic_leave_line_24"
+      ]
+    },
+    "zolark_clown": {
+      "category": "zolark_exclusive_buttons",
+      "description": "Fake / Clown edit message action",
+      "apply": "view",
+      "recommended_px_3x": "96x96",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zolark_clown"
+      ]
+    },
+    "zolark_ai_reply": {
+      "category": "zolark_exclusive_buttons",
+      "description": "AI Reply context action",
+      "apply": "view",
+      "recommended_px_3x": "96x96",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zolark_ai_reply"
+      ]
+    },
+    "zolark_repeat": {
+      "category": "zolark_exclusive_buttons",
+      "description": "+1 Repeat message action",
+      "apply": "view",
+      "recommended_px_3x": "96x96",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zolark_repeat"
+      ]
+    },
+    "zolark_scheduled_recall": {
+      "category": "zolark_exclusive_buttons",
+      "description": "Scheduled recall action",
+      "apply": "view",
+      "recommended_px_3x": "96x96",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zolark_scheduled_recall"
+      ]
+    },
+    "zolark_save_voice": {
+      "category": "zolark_exclusive_buttons",
+      "description": "Save voice note action",
+      "apply": "view",
+      "recommended_px_3x": "96x96",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zolark_save_voice"
+      ]
+    },
+    "zolark_local_pin": {
+      "category": "zolark_exclusive_buttons",
+      "description": "Local pin message action",
+      "apply": "view",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zolark_local_pin"
+      ]
+    },
+    "zolark_chat_lock": {
+      "category": "zolark_exclusive_buttons",
+      "description": "Chat Lock nav button (unlocked)",
+      "apply": "view",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zolark_chat_lock"
+      ]
+    },
+    "zolark_chat_lock_active": {
+      "category": "zolark_exclusive_buttons",
+      "description": "Chat Lock nav button (locked)",
+      "apply": "view",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zolark_chat_lock_active"
+      ]
+    },
+    "zolark_stego_shield": {
+      "category": "zolark_exclusive_buttons",
+      "description": "Stego encrypted chat button (off)",
+      "apply": "view",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zolark_stego_shield"
+      ]
+    },
+    "zolark_stego_shield_active": {
+      "category": "zolark_exclusive_buttons",
+      "description": "Stego encrypted chat button (active)",
+      "apply": "view",
+      "recommended_px_3x": "72x72",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zolark_stego_shield_active"
+      ]
+    },
+    "zolark_voice_pack": {
+      "category": "zolark_exclusive_buttons",
+      "description": "Voice Pack drawer tile",
+      "apply": "view",
+      "recommended_px_3x": "144x144",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zolark_voice_pack"
+      ]
+    },
+    "zolark_live_photo": {
+      "category": "zolark_exclusive_buttons",
+      "description": "Live Photo drawer tile",
+      "apply": "view",
+      "recommended_px_3x": "144x144",
+      "supports_dark_variant": true,
+      "zalo_aliases": [
+        "zolark_live_photo"
+      ]
+    }
+  }
+}

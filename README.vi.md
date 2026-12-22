@@ -1,38 +1,47 @@
 [English](README.md) | **Tiếng Việt** | [简体中文](README.zh-CN.md)
 
-# DIY chủ đề toàn cục cho ZolaRK
+# ZaloThemes — Hướng dẫn DIY chủ đề toàn cục cho ZolaRK
 
 ## 1. Giới thiệu
 
-ZaloThemes là bộ hướng dẫn và công cụ dành cho người tự tạo giao diện bằng ZolaRK Global Theme Engine. Kho chỉ cung cấp hướng dẫn, tài liệu quy cách và công cụ kiểm tra/đóng gói chạy trên máy cá nhân; không phát hành các gói theme hoàn chỉnh.
+**ZaloThemes** là kho tài liệu hướng dẫn, bộ quy cách chuẩn và công cụ chạy trên máy cá nhân giúp bạn tự tạo chủ đề toàn cục cho **ZolaRK Global Theme Engine** (hỗ trợ song song chế độ Sáng/Tối, hiển thị icon màu nguyên bản, bong bóng chat 9-slice, ảnh khởi động và hiệu ứng hạt).
 
-## 2. Hai cách tạo theme
+Kho này chỉ cung cấp hướng dẫn, quy cách chuẩn, cấu hình mẫu gọn nhẹ và script kiểm tra/đóng gói — **không** phát hành các gói theme `.zip` làm sẵn.
 
-- **Tự làm thủ công:** xem [hướng dẫn DIY tiếng Việt](docs/DIY_GUIDE.vi.md).
-- **Dùng AI tạo theme:** dùng [prompt tạo theme bằng AI](docs/DIY_GUIDE.vi.md#ai-theme-generation) cùng thư mục ảnh và tài nguyên của bạn.
+## 2. Hai cách tạo chủ đề
+
+- **Tự làm thủ công (gọn nhẹ hoặc đầy đủ):** xem [Hướng dẫn DIY Tiếng Việt](docs/DIY_GUIDE.vi.md) và bảng tra cứu [Asset Quick Reference](spec/ASSET_REFERENCE.md).
+- **Nhờ AI tạo nhanh (vẽ bằng code hoặc ghép poster & icon game có sẵn):** sao chép mẫu prompt tại mục [Tạo chủ đề bằng AI](docs/DIY_GUIDE.vi.md#ai-theme-generation).
 
 ## 3. Cấu trúc kho
 
-| Đường dẫn | Nội dung |
-|---|---|
-| docs/ | Hướng dẫn DIY bằng tiếng Anh, tiếng Việt và tiếng Trung giản thể |
-| spec/theme_file_manifest.json | Danh sách tên file và kích thước ảnh chuẩn (153 mục: 3 file gốc, 21 ảnh, 129 icon) |
-| templates/ | Ví dụ config.json và colors.json để tham khảo |
-| tools/ | Công cụ kiểm tra theme và đóng gói ZIP trên máy cá nhân |
+| Đường dẫn | Mục đích |
+| --- | --- |
+| [docs/](docs/DIY_GUIDE.md) | Hướng dẫn DIY bằng English, Tiếng Việt và 简体中文 |
+| [spec/ASSET_REFERENCE.md](spec/ASSET_REFERENCE.md) | Bảng tra cứu nhanh theo nhóm: ảnh nền, bong bóng, icon và quy tắc độ tương phản |
+| [spec/theme_file_manifest.json](spec/theme_file_manifest.json) | Manifest chuẩn của gói theme (153 file cốt lõi + tài nguyên mở rộng tùy chọn) |
+| [spec/zalo_alias_map.json](spec/zalo_alias_map.json) | Bảng ánh xạ tên chuẩn ZolaRK sang tên tài nguyên gốc của Zalo |
+| `templates/` | Ví dụ `config.json` & `colors.json` gọn nhẹ (`christmas`, `newyear_2027`) |
+| `tools/` | Công cụ kiểm tra (`validate_theme.py`) và đóng gói ZIP gốc phẳng (`pack_theme.py`) |
 
-## 4. Kiểm tra và đóng gói
+## 4. Kiểm tra và đóng gói trên máy tính
 
-Cần Python 3 và Pillow:
+Yêu cầu Python 3 và Pillow:
 
-~~~bash
+```bash
 python -m pip install Pillow
+
+# Kiểm tra theme gọn nhẹ hoặc thay một phần (báo tỷ lệ phủ icon, không chặn đóng gói)
 python tools/validate_theme.py path/to/theme-folder
+
+# Kiểm tra nghiêm ngặt đủ 100% tài nguyên (dành cho theme đầy đủ & AI)
+python tools/validate_theme.py path/to/theme-folder --strict
+
+# Đóng gói ZIP gốc phẳng sẵn sàng nhập vào ZolaRK
 python tools/pack_theme.py path/to/theme-folder --output dist/MyTheme.zip
-~~~
+```
 
-Công cụ kiểm tra đối chiếu từng đường dẫn, tên file và thông số ảnh theo manifest.
+## 5. Nhập vào ZolaRK
 
-## 5. Nhập theme vào ZolaRK
-
-1. Chạy lệnh đóng gói để tạo file ZIP của theme.
-2. Trong ZolaRK, mở **Cài đặt → Chủ đề & Giao diện → Nhập chủ đề**, rồi chọn file ZIP.
+1. Chuyển file `.zip` vừa đóng gói sang iPhone / iPad (Tệp, AirDrop hoặc iCloud Drive).
+2. Trong Zalo, mở **Cài đặt ZolaRK → Giao diện & Chủ đề → Chủ đề toàn cục → Nhập chủ đề**, rồi chọn file `.zip`.

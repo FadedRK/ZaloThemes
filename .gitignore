@@ -8,3 +8,6 @@ __pycache__/
 venv/
 .env
 /dist/
+*.zip
+*.ztheme
+*.dylib

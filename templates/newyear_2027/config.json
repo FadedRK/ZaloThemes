@@ -1,0 +1,28 @@
+{
+  "themeId": "ZTE_NewYear_2027",
+  "name": "New Year 2027",
+  "name_zh": "2027 元旦",
+  "name_vi": "Tết Dương Lịch 2027",
+  "author": "ZolaThemeEngine",
+  "version": "1.0.0",
+  "appearance": "auto",
+  "description": "New Year 2027 dual-mode theme: fireworks, gold tassels, city-lights wallpapers, crimson-gold bubbles and semantic gold icons.",
+  "bubble": {
+    "capInsets": [18, 22, 18, 22],
+    "senderTextColor": ["#FFFFFF", "#FFFFFF"],
+    "senderLinkColor": ["#FFF2CC", "#FFF2CC"],
+    "receiverTextColor": ["#2A1E10", "#F8F0DC"]
+  },
+  "pageBackgrounds": {
+    "dimAlphaLight": 0.0,
+    "dimAlphaDark": 0.0,
+    "useGlobalFallback": false
+  },
+  "particle": {
+    "type": "confetti",
+    "density": 1.0,
+    "speed": 1.0,
+    "opacity": 0.85
+  },
+  "blacklistViewControllers": []
+}

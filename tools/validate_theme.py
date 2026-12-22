@@ -1,100 +1,186 @@
 #!/usr/bin/env python3
+"""Validate a ZTE theme against spec/theme_file_manifest.json."""
 from __future__ import annotations
-import argparse, json, pathlib, sys, tempfile, zipfile
+import argparse, json, pathlib, stat, sys, tempfile, zipfile
+from typing import Any
 from PIL import Image
 
-BACKGROUNDS=[f"{section}_bg{suffix}@3x.png" for section in ("home","contacts","discover","timeline","me","chat") for suffix in ("","_dark")]
-LAUNCH="launch_logo@3x.png"
-BUBBLES=["bubble_me@3x.png","bubble_me_dark@3x.png","bubble_me_hl@3x.png","bubble_me_hl_dark@3x.png","bubble_other@3x.png","bubble_other_dark@3x.png","bubble_other_hl@3x.png","bubble_other_hl_dark@3x.png"]
-def safe_path(n):
- p=pathlib.PurePosixPath(n)
- return not (p.is_absolute() or ".." in p.parts or "\\" in n or ":" in n or n.startswith("__MACOSX/"))
-def validate_dir(root, alias_map=None):
- errors=[]
- def load_json(name):
-  p=root/name
-  if not p.is_file(): errors.append(f"Missing {name}"); return {}
-  try:
-   obj=json.loads(p.read_text(encoding="utf-8"))
-   if not isinstance(obj,dict): errors.append(f"{name} must be a JSON object"); return {}
-   return obj
-  except Exception as e: errors.append(f"Invalid {name}: {e}"); return {}
- cfg=load_json("config.json"); colors=load_json("colors.json")
- for key in ("themeId","name","name_zh","author","version","appearance","bubble","pageBackgrounds","particle"):
-  if key not in cfg: errors.append(f"config.json missing {key}")
- if cfg.get("appearance") not in ("auto","light","dark"): errors.append("appearance must be auto/light/dark")
- cap=cfg.get("bubble",{}).get("capInsets") if isinstance(cfg.get("bubble"),dict) else None
- if not (isinstance(cap,list) and len(cap)==4 and all(isinstance(x,(int,float)) and 0<=x<=200 for x in cap)): errors.append("bubble.capInsets must be four numbers 0..200")
- particle=cfg.get("particle",{})
- if particle.get("type") not in ("snow","confetti","none"): errors.append("particle.type must be snow/confetti/none")
- for k in ("density","speed","opacity"):
-  if k not in particle: errors.append(f"particle missing {k}")
- for key in ("global","navbar","tabbar","bubble"):
-  if key not in colors: errors.append(f"colors.json missing group {key}")
- for directory in ("images","icon"):
-  if not (root/directory).is_dir(): errors.append(f"Missing {directory}/")
- imgdir=root/"images"; icon_dir=root/"icon"
- for n in BACKGROUNDS+[LAUNCH]+BUBBLES:
-  if not (imgdir/n).is_file(): errors.append(f"Missing images/{n}")
- image_count=0
- for p in imgdir.glob("*.png") if imgdir.exists() else []:
-  try:
-   with Image.open(p) as im: im.verify()
-   with Image.open(p) as im:
-    image_count+=1
-    if p.name in BACKGROUNDS+[LAUNCH] and im.size!=(1179,2556): errors.append(f"{p.name}: expected 1179x2556, got {im.size}")
-    if p.name in BUBBLES and (im.size!=(240,180) or im.mode!="RGBA"): errors.append(f"{p.name}: expected 240x180 RGBA, got {im.size} {im.mode}")
-  except Exception as e: errors.append(f"Invalid image {p}: {e}")
- icons=sorted(p.name for p in icon_dir.glob("*.png")) if icon_dir.exists() else []
- for p in icon_dir.glob("*.png") if icon_dir.exists() else []:
-  try:
-   with Image.open(p) as im: im.verify()
-  except Exception as e: errors.append(f"Invalid icon {p.name}: {e}")
- print(f"Theme: {cfg.get('name','unknown')} ({cfg.get('themeId','unknown')})")
- print(f"Images: {image_count}; icons: {len(icons)}")
- print(f"Backgrounds: {sum((imgdir/n).is_file() for n in BACKGROUNDS)}/12; bubbles: {sum((imgdir/n).is_file() for n in BUBBLES)}/8")
- print("Particle:",particle)
- if alias_map and alias_map.is_file():
-  try:
-   amap=json.loads(alias_map.read_text(encoding="utf-8"))
-   # Report entries separately unless the map explicitly names an image file.
-   mapped=set(); entries=amap.items() if isinstance(amap,dict) else []
-   files=set(icons)
-   for key,value in entries:
-    candidates=[]
-    if isinstance(value,str): candidates=[pathlib.PurePosixPath(value).name]
-    elif isinstance(value,dict):
-     candidates=[pathlib.PurePosixPath(value[k]).name for k in ("file","filename","image","asset") if isinstance(value.get(k),str)]
-    for f in candidates:
-     if f in files: mapped.add(f)
-    if key in files: mapped.add(key)
-    if key+".png" in files: mapped.add(key+".png")
-   print(f"Alias map entries: {len(amap) if isinstance(amap,dict) else 0}; matched unique icon files: {len(mapped)}/{len(files)} ({(100*len(mapped)/len(files)) if files else 0:.1f}%)")
-  except Exception as e: errors.append(f"Invalid alias map: {e}")
- else: print("Alias-map coverage: NOT CHECKED (authoritative spec/zalo_alias_map.json missing)")
- return errors
+DEFAULT_MANIFEST = pathlib.Path(__file__).resolve().parents[1] / "spec" / "theme_file_manifest.json"
+
+def load_manifest(path: pathlib.Path) -> dict[str, Any]:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        raise ValueError(f"Cannot load theme manifest {path}: {exc}") from exc
+    if not isinstance(data, dict) or data.get("manifest_version") != 1:
+        raise ValueError("Unsupported or invalid theme_file_manifest.json")
+    for key in ("package_layout", "images", "icons"):
+        if key not in data:
+            raise ValueError(f"Manifest missing section: {key}")
+    return data
+
+def expand_groups(value: Any) -> list[dict[str, Any]]:
+    groups = value.get("groups", []) if isinstance(value, dict) else value if isinstance(value, list) else []
+    out = []
+    for group in groups:
+        if not isinstance(group, dict):
+            continue
+        if "files" not in group:
+            if isinstance(group.get("path"), str):
+                out.append(group)
+            continue
+        base = {k:v for k,v in group.items() if k != "files"}
+        out.extend({"path": name, **base} for name in group.get("files", []))
+    return out
+
+def asset_items(manifest: dict[str, Any]) -> list[dict[str, Any]]:
+    images = manifest["images"]
+    items = expand_groups(images.get("backgrounds", [])) + expand_groups(images.get("bubbles", []))
+    if images.get("launch"):
+        items.append(images["launch"])
+    items += expand_groups(manifest.get("icons", []))
+    cover = manifest.get("root_assets", {}).get("cover")
+    if cover:
+        items.append(cover)
+    return items
+
+def expected_paths(manifest: dict[str, Any]) -> set[str]:
+    result = set(manifest["package_layout"].get("root_files", []))
+    result.update(x["path"] for x in asset_items(manifest))
+    return result
+
+def check_png(path: pathlib.Path, spec: dict[str, Any], errors: list[str]) -> None:
+    try:
+        with Image.open(path) as im:
+            im.verify()
+        with Image.open(path) as im:
+            actual = {"width":im.width,"height":im.height,"mode":im.mode,"format":im.format}
+        for key in ("width","height","mode","format"):
+            if spec.get(key) is not None and actual[key] != spec[key]:
+                errors.append(f"{spec['path']}: {key} expected {spec[key]}, got {actual[key]}")
+    except Exception as exc:
+        errors.append(f"Unreadable PNG {spec['path']}: {exc}")
+
+def validate_folder(root: pathlib.Path, manifest: dict[str, Any]):
+    errors = []
+    if not root.is_dir():
+        return [f"Not a theme folder: {root}"], {"icons":0,"icon_expected":0,"images":0,"images_expected":0}
+    expected = expected_paths(manifest)
+    actual = set()
+    for p in root.rglob("*"):
+        if p.is_symlink():
+            errors.append(f"Symlink is not allowed: {p.relative_to(root).as_posix()}")
+        elif p.is_file():
+            rel = p.relative_to(root).as_posix()
+            actual.add(rel)
+            if "__MACOSX" in p.relative_to(root).parts or p.name in (".DS_Store","Thumbs.db"):
+                errors.append(f"Forbidden metadata file: {rel}")
+    missing, extra = sorted(expected-actual), sorted(actual-expected)
+    if missing: errors.append("Missing files from manifest: " + ", ".join(missing))
+    if extra: errors.append("Unexpected files not listed in manifest: " + ", ".join(extra))
+
+    config = {}
+    for name in ("config.json","colors.json"):
+        p = root/name
+        if not p.is_file(): continue
+        try:
+            obj = json.loads(p.read_text(encoding="utf-8"))
+            if not isinstance(obj,dict):
+                errors.append(f"{name} must contain a JSON object")
+            elif name == "config.json":
+                config = obj
+            else:
+                for group in ("global","navbar","tabbar","bubble"):
+                    if group not in obj: errors.append(f"colors.json missing group: {group}")
+        except Exception as exc:
+            errors.append(f"Invalid {name}: {exc}")
+    for key in ("themeId","name","name_zh","name_vi","author","version","appearance","bubble","pageBackgrounds","particle"):
+        if key not in config: errors.append(f"config.json missing required key: {key}")
+    if config and config.get("appearance") not in ("auto","light","dark"):
+        errors.append("config.json appearance must be auto/light/dark")
+    particle = config.get("particle",{})
+    if isinstance(particle,dict) and particle.get("type") not in ("snow","confetti","none"):
+        errors.append("config.json particle.type must be snow/confetti/none")
+
+    for spec in asset_items(manifest):
+        p = root/pathlib.PurePosixPath(spec["path"])
+        if p.is_file(): check_png(p,spec,errors)
+
+    images = manifest["images"]
+    image_specs = expand_groups(images.get("backgrounds",[])) + expand_groups(images.get("bubbles",[]))
+    if images.get("launch"): image_specs.append(images["launch"])
+    icon_specs = expand_groups(manifest.get("icons",[]))
+    stats = {
+        "icons":sum(1 for x in icon_specs if (root/pathlib.PurePosixPath(x["path"])).is_file()),
+        "icon_expected":len(icon_specs),
+        "images":sum(1 for x in image_specs if (root/pathlib.PurePosixPath(x["path"])).is_file()),
+        "images_expected":len(image_specs),
+    }
+    return errors,stats
+
+def safe_zip_member(info: zipfile.ZipInfo):
+    name = info.filename
+    p = pathlib.PurePosixPath(name)
+    if not name or p.is_absolute() or ".." in p.parts:
+        return f"Unsafe path: {name!r}"
+    if "\\" in name or ":" in name:
+        return f"Unsafe path separator or drive prefix: {name!r}"
+    if name.startswith("__MACOSX/") or name == "__MACOSX" or name.endswith("/.DS_Store") or name == ".DS_Store":
+        return f"Forbidden Mac metadata: {name}"
+    if stat.S_ISLNK((info.external_attr >> 16) & 0xFFFF):
+        return f"Symlink is not allowed in ZIP: {name}"
+    return None
+
+def validate_source(source: pathlib.Path, manifest: dict[str, Any]):
+    if source.is_dir(): return validate_folder(source,manifest)
+    if not source.is_file() or source.suffix.lower() != ".zip":
+        return ["Source must be a theme folder or .zip archive"], {"icons":0,"icon_expected":0,"images":0,"images_expected":0}
+    errors, stats = [], {"icons":0,"icon_expected":0,"images":0,"images_expected":0}
+    try:
+        with zipfile.ZipFile(source) as archive:
+            infos = archive.infolist()
+            seen = set()
+            for info in infos:
+                issue = safe_zip_member(info)
+                if issue: errors.append(issue)
+                if not info.is_dir():
+                    if info.filename in seen: errors.append(f"Duplicate ZIP entry: {info.filename}")
+                    seen.add(info.filename)
+            expected = expected_paths(manifest)
+            missing, extra = sorted(expected-seen), sorted(seen-expected)
+            if missing: errors.append("ZIP missing manifest files: " + ", ".join(missing))
+            if extra: errors.append("ZIP contains files not listed in manifest: " + ", ".join(extra))
+            allowed = set(manifest["package_layout"].get("allowed_asset_directories",["images","icon"]))
+            for info in infos:
+                if info.is_dir() and info.filename.rstrip("/") not in allowed:
+                    errors.append(f"Unexpected ZIP directory: {info.filename}")
+            with tempfile.TemporaryDirectory(prefix="zte-validate-") as td:
+                if not any(safe_zip_member(info) for info in infos):
+                    archive.extractall(td)
+                    e,stats = validate_folder(pathlib.Path(td),manifest)
+                    errors.extend(e)
+    except zipfile.BadZipFile as exc:
+        errors.append(f"Invalid ZIP archive: {exc}")
+    except Exception as exc:
+        errors.append(f"Could not inspect ZIP: {exc}")
+    return errors,stats
+
 def main():
- ap=argparse.ArgumentParser(); ap.add_argument("source",type=pathlib.Path); ap.add_argument("--alias-map",type=pathlib.Path,default=pathlib.Path(__file__).resolve().parents[1]/"spec/zalo_alias_map.json")
- a=ap.parse_args(); src=a.source
- if src.is_dir():
-  errors=validate_dir(src,a.alias_map)
-  for p in src.rglob("*"):
-   if p.is_symlink(): errors.append(f"Symlink is forbidden: {p}")
-   if "__MACOSX" in p.parts or p.name==".DS_Store": errors.append(f"Mac metadata is forbidden: {p}")
- elif src.is_file() and src.suffix.lower()==".zip":
-  errors=[]
-  with zipfile.ZipFile(src) as z:
-   names=z.namelist()
-   for n in names:
-    if not safe_path(n): errors.append(f"Unsafe path: {n}")
-   if "config.json" not in names: errors.append("config.json must be at ZIP root (no enclosing folder)")
-   for n in names:
-    parts=pathlib.PurePosixPath(n).parts
-    if len(parts)>1 and parts[0] not in ("images","icon"): errors.append(f"Unexpected top-level path: {n}")
-   with tempfile.TemporaryDirectory() as td:
-    z.extractall(td); errors.extend(validate_dir(pathlib.Path(td),a.alias_map))
- else: ap.error("source must be a theme directory or ZIP file")
- for e in errors: print("ERROR:",e)
- print("RESULT:", "FAIL" if errors else "PASS")
- sys.exit(1 if errors else 0)
-if __name__=="__main__": main()
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source",type=pathlib.Path,help="Theme folder or ZIP archive")
+    parser.add_argument("--manifest",type=pathlib.Path,default=DEFAULT_MANIFEST)
+    args=parser.parse_args()
+    try: manifest=load_manifest(args.manifest)
+    except ValueError as exc: parser.error(str(exc))
+    errors,stats=validate_source(args.source,manifest)
+    print(f"Source: {args.source}")
+    print(f"Manifest: {args.manifest}")
+    print(f"Images: {stats['images']}/{stats['images_expected']} (backgrounds 12, bubbles 8, launch 1)")
+    print(f"Icon filenames: {stats['icons']}/{stats['icon_expected']} exact manifest entries present")
+    print("Note: icon filename conformance is not the same as Zalo internal alias-map coverage.")
+    for err in errors: print("ERROR:",err)
+    print("RESULT:", "FAIL" if errors else "PASS")
+    raise SystemExit(1 if errors else 0)
+
+if __name__ == "__main__":
+    main()

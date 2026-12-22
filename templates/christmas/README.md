@@ -1,3 +1,3 @@
-## Christmas Night template
+## Christmas Night reference configuration
 
-Unpacked reference assets from `ZTE_Christmas_Theme.zip`. This directory is intended to mirror the original package root; the full binary PNG tree is included in the downloadable repository bundle and awaits binary upload to GitHub.
+This directory keeps the authentic `config.json` and `colors.json` extracted from `ZTE_Christmas_Theme.zip`. Exact asset filenames and per-file PNG dimensions are documented in [`spec/theme_file_manifest.json`](../../spec/theme_file_manifest.json). The final ready-to-import ZIP will be published through GitHub Releases.

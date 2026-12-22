@@ -1,9 +1,5 @@
-# Specification status
+# Spec assets
 
-This directory is reserved for machine-readable theme specifications and mappings.
-
-## zalo_alias_map.json
-
-The authoritative mapping file has **not** yet been found in the current public `FadedRK/ZolaCN` repository (checked its tracked file tree on 2026-12-22). Do not generate a guessed mapping. Add the real file here when it is available from the source repository or a maintainer-provided release.
-
-The current public ZolaCN theme implementation has individual bubble/background image selection and transparency settings. It does not currently demonstrate a global icon replacement system.
+- `ICON_FILENAMES_FROM_SAMPLE.txt` lists the 129 icon PNG filenames present in both reference theme packages.
+- `zalo_alias_map.json` is not yet available. The private repository `FadedRK/ZolaRK-src` was checked read-only on its only discovered branch, `main`, including its recursive file tree and code search. No such JSON file was found.
+- Do not construct an alias map by guessing. Add the original authoritative file when it is supplied.

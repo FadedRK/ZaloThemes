@@ -1,103 +1,100 @@
 #!/usr/bin/env python3
-"""Validate a theme folder or ZIP. Schema-specific checks are configurable."""
 from __future__ import annotations
-import argparse, json, sys, zipfile
-from pathlib import Path, PurePosixPath
+import argparse, json, pathlib, sys, tempfile, zipfile
 from PIL import Image
 
-DEFAULT_BACKGROUNDS = [
-    "home_bg.png", "home_bg_dark.png",
-    "contacts_bg.png", "contacts_bg_dark.png",
-    "discover_bg.png", "discover_bg_dark.png",
-    "timeline_bg.png", "timeline_bg_dark.png",
-    "me_bg.png", "me_bg_dark.png",
-    "chat_bg.png", "chat_bg_dark.png",
-]
-DEFAULT_LAUNCH = "launch_logo@3x.png"
-
-def inspect_folder(root: Path, alias_file: Path | None, expected_size: tuple[int,int] | None):
-    errors, warnings = [], []
-    if not (root / "config.json").is_file():
-        warnings.append("config.json missing (required by proposed ZIP spec)")
-    else:
-        try: json.loads((root / "config.json").read_text(encoding="utf-8"))
-        except Exception as e: errors.append(f"Invalid config.json: {e}")
-    if (root / "colors.json").exists():
-        try: json.loads((root / "colors.json").read_text(encoding="utf-8"))
-        except Exception as e: errors.append(f"Invalid colors.json: {e}")
-    else: warnings.append("colors.json missing (optional in proposed ZIP spec)")
-    images = root / "images"
-    missing = [n for n in DEFAULT_BACKGROUNDS + [DEFAULT_LAUNCH] if not (images / n).is_file()]
-    if missing: warnings.append("Missing proposed background/launch files: " + ", ".join(missing))
-    checked = 0
-    for p in (images.glob("*.png") if images.exists() else []):
-        try:
-            with Image.open(p) as im:
-                im.verify()
-            if expected_size:
-                with Image.open(p) as im:
-                    if p.name in DEFAULT_BACKGROUNDS + [DEFAULT_LAUNCH] and im.size != expected_size:
-                        warnings.append(f"{p.name}: {im.size}, expected {expected_size}")
-            checked += 1
-        except Exception as e: errors.append(f"Invalid image {p}: {e}")
-    for folder in (root / "icon",):
-        if folder.exists():
-            for p in folder.rglob("*"):
-                if p.is_file() and p.suffix.lower() == ".png":
-                    try:
-                        with Image.open(p) as im: im.verify()
-                        checked += 1
-                    except Exception as e: errors.append(f"Invalid image {p}: {e}")
-    if alias_file and alias_file.exists():
-        try:
-            mapping = json.loads(alias_file.read_text(encoding="utf-8"))
-            keys = list(mapping.keys()) if isinstance(mapping, dict) else []
-            files = {p.stem for p in (root / "icon").glob("*.png")} if (root / "icon").exists() else set()
-            covered = sum(1 for k in keys if k in files)
-            ratio = (covered / len(keys) * 100) if keys else 0
-            print(f"Icon coverage: {covered}/{len(keys)} ({ratio:.1f}%)")
-        except Exception as e: errors.append(f"Cannot read alias map: {e}")
-    else:
-        warnings.append("Icon coverage not checked: authoritative spec/zalo_alias_map.json unavailable")
-    print(f"Valid PNG files checked: {checked}")
-    return errors, warnings
-
+BACKGROUNDS=[f"{section}_bg{suffix}@3x.png" for section in ("home","contacts","discover","timeline","me","chat") for suffix in ("","_dark")]
+LAUNCH="launch_logo@3x.png"
+BUBBLES=["bubble_me@3x.png","bubble_me_dark@3x.png","bubble_me_hl@3x.png","bubble_me_hl_dark@3x.png","bubble_other@3x.png","bubble_other_dark@3x.png","bubble_other_hl@3x.png","bubble_other_hl_dark@3x.png"]
+def safe_path(n):
+ p=pathlib.PurePosixPath(n)
+ return not (p.is_absolute() or ".." in p.parts or "\\" in n or ":" in n or n.startswith("__MACOSX/"))
+def validate_dir(root, alias_map=None):
+ errors=[]
+ def load_json(name):
+  p=root/name
+  if not p.is_file(): errors.append(f"Missing {name}"); return {}
+  try:
+   obj=json.loads(p.read_text(encoding="utf-8"))
+   if not isinstance(obj,dict): errors.append(f"{name} must be a JSON object"); return {}
+   return obj
+  except Exception as e: errors.append(f"Invalid {name}: {e}"); return {}
+ cfg=load_json("config.json"); colors=load_json("colors.json")
+ for key in ("themeId","name","name_zh","author","version","appearance","bubble","pageBackgrounds","particle"):
+  if key not in cfg: errors.append(f"config.json missing {key}")
+ if cfg.get("appearance") not in ("auto","light","dark"): errors.append("appearance must be auto/light/dark")
+ cap=cfg.get("bubble",{}).get("capInsets") if isinstance(cfg.get("bubble"),dict) else None
+ if not (isinstance(cap,list) and len(cap)==4 and all(isinstance(x,(int,float)) and 0<=x<=200 for x in cap)): errors.append("bubble.capInsets must be four numbers 0..200")
+ particle=cfg.get("particle",{})
+ if particle.get("type") not in ("snow","confetti","none"): errors.append("particle.type must be snow/confetti/none")
+ for k in ("density","speed","opacity"):
+  if k not in particle: errors.append(f"particle missing {k}")
+ for key in ("global","navbar","tabbar","bubble"):
+  if key not in colors: errors.append(f"colors.json missing group {key}")
+ for directory in ("images","icon"):
+  if not (root/directory).is_dir(): errors.append(f"Missing {directory}/")
+ imgdir=root/"images"; icon_dir=root/"icon"
+ for n in BACKGROUNDS+[LAUNCH]+BUBBLES:
+  if not (imgdir/n).is_file(): errors.append(f"Missing images/{n}")
+ image_count=0
+ for p in imgdir.glob("*.png") if imgdir.exists() else []:
+  try:
+   with Image.open(p) as im: im.verify()
+   with Image.open(p) as im:
+    image_count+=1
+    if p.name in BACKGROUNDS+[LAUNCH] and im.size!=(1179,2556): errors.append(f"{p.name}: expected 1179x2556, got {im.size}")
+    if p.name in BUBBLES and (im.size!=(240,180) or im.mode!="RGBA"): errors.append(f"{p.name}: expected 240x180 RGBA, got {im.size} {im.mode}")
+  except Exception as e: errors.append(f"Invalid image {p}: {e}")
+ icons=sorted(p.name for p in icon_dir.glob("*.png")) if icon_dir.exists() else []
+ for p in icon_dir.glob("*.png") if icon_dir.exists() else []:
+  try:
+   with Image.open(p) as im: im.verify()
+  except Exception as e: errors.append(f"Invalid icon {p.name}: {e}")
+ print(f"Theme: {cfg.get('name','unknown')} ({cfg.get('themeId','unknown')})")
+ print(f"Images: {image_count}; icons: {len(icons)}")
+ print(f"Backgrounds: {sum((imgdir/n).is_file() for n in BACKGROUNDS)}/12; bubbles: {sum((imgdir/n).is_file() for n in BUBBLES)}/8")
+ print("Particle:",particle)
+ if alias_map and alias_map.is_file():
+  try:
+   amap=json.loads(alias_map.read_text(encoding="utf-8"))
+   # Report entries separately unless the map explicitly names an image file.
+   mapped=set(); entries=amap.items() if isinstance(amap,dict) else []
+   files=set(icons)
+   for key,value in entries:
+    candidates=[]
+    if isinstance(value,str): candidates=[pathlib.PurePosixPath(value).name]
+    elif isinstance(value,dict):
+     candidates=[pathlib.PurePosixPath(value[k]).name for k in ("file","filename","image","asset") if isinstance(value.get(k),str)]
+    for f in candidates:
+     if f in files: mapped.add(f)
+    if key in files: mapped.add(key)
+    if key+".png" in files: mapped.add(key+".png")
+   print(f"Alias map entries: {len(amap) if isinstance(amap,dict) else 0}; matched unique icon files: {len(mapped)}/{len(files)} ({(100*len(mapped)/len(files)) if files else 0:.1f}%)")
+  except Exception as e: errors.append(f"Invalid alias map: {e}")
+ else: print("Alias-map coverage: NOT CHECKED (authoritative spec/zalo_alias_map.json missing)")
+ return errors
 def main():
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("source", type=Path, help="theme folder or .zip archive")
-    ap.add_argument("--alias-map", type=Path, default=Path(__file__).resolve().parents[1] / "spec/zalo_alias_map.json")
-    ap.add_argument("--expected-size", default="", help="Optional WxH, e.g. 1179x2556")
-    args = ap.parse_args()
-    exp = None
-    if args.expected_size:
-        try: exp = tuple(map(int, args.expected_size.lower().split("x")))
-        except Exception: ap.error("--expected-size must look like 1179x2556")
-        if len(exp) != 2: ap.error("--expected-size must look like 1179x2556")
-    import tempfile
-    if args.source.is_dir():
-        errors, warns = inspect_folder(args.source, args.alias_map, exp)
-    elif args.source.is_file() and args.source.suffix.lower() == ".zip":
-        with zipfile.ZipFile(args.source) as z:
-            names = z.namelist()
-            bad = [n for n in names if n.startswith("/") or ".." in PurePosixPath(n).parts or n.startswith("__MACOSX/")]
-            roots = {PurePosixPath(n).parts[0] for n in names if n and not n.endswith("/")}
-            has_root_config = "config.json" in names
-            if bad: print("Unsafe/forbidden paths:", bad)
-            if not has_root_config: print("ERROR: config.json is not at archive root")
-            if len(roots) > 1 and not has_root_config:
-                print("Archive may contain an enclosing top-level folder:", sorted(roots))
-            with tempfile.TemporaryDirectory() as td:
-                z.extractall(td)
-                base = Path(td)
-                if not has_root_config and len(roots) == 1: base = base / next(iter(roots))
-                errors, warns = inspect_folder(base, args.alias_map, exp)
-            errors.extend([f"Unsafe ZIP path: {n}" for n in bad])
-            if not has_root_config: errors.append("config.json missing at ZIP root")
-    else:
-        ap.error("source must be an existing folder or .zip file")
-    for w in warns: print("WARNING:", w)
-    for e in errors: print("ERROR:", e)
-    print("Validation:", "FAILED" if errors else "PASSED WITH WARNINGS" if warns else "PASSED")
-    sys.exit(1 if errors else 0)
-
-if __name__ == "__main__": main()
+ ap=argparse.ArgumentParser(); ap.add_argument("source",type=pathlib.Path); ap.add_argument("--alias-map",type=pathlib.Path,default=pathlib.Path(__file__).resolve().parents[1]/"spec/zalo_alias_map.json")
+ a=ap.parse_args(); src=a.source
+ if src.is_dir():
+  errors=validate_dir(src,a.alias_map)
+  for p in src.rglob("*"):
+   if p.is_symlink(): errors.append(f"Symlink is forbidden: {p}")
+   if "__MACOSX" in p.parts or p.name==".DS_Store": errors.append(f"Mac metadata is forbidden: {p}")
+ elif src.is_file() and src.suffix.lower()==".zip":
+  errors=[]
+  with zipfile.ZipFile(src) as z:
+   names=z.namelist()
+   for n in names:
+    if not safe_path(n): errors.append(f"Unsafe path: {n}")
+   if "config.json" not in names: errors.append("config.json must be at ZIP root (no enclosing folder)")
+   for n in names:
+    parts=pathlib.PurePosixPath(n).parts
+    if len(parts)>1 and parts[0] not in ("images","icon"): errors.append(f"Unexpected top-level path: {n}")
+   with tempfile.TemporaryDirectory() as td:
+    z.extractall(td); errors.extend(validate_dir(pathlib.Path(td),a.alias_map))
+ else: ap.error("source must be a theme directory or ZIP file")
+ for e in errors: print("ERROR:",e)
+ print("RESULT:", "FAIL" if errors else "PASS")
+ sys.exit(1 if errors else 0)
+if __name__=="__main__": main()

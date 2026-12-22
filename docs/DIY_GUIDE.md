@@ -137,7 +137,7 @@ Theme.zip
 
 两个真实样包均包含 **129 个同名语义图标**，例如 `tab_chat@3x.png`、`tab_chat_active@3x.png`、`chat_header_call@3x.png`、`attach_camera@3x.png`、`msg_action_copy@3x.png`、`zolark_ai_reply@3x.png`、`zolark_chat_lock_active@3x.png`。
 
-完整文件名见 `spec/christmas-icon-files.txt` 和 `spec/newyear_2027-icon-files.txt`。
+两份主题包完全一致的 129 个图标文件名及每个图标的实测尺寸，统一记录在 `spec/theme_file_manifest.json` 的 `icons.groups` 中。
 
 已只读检查私有仓库 `FadedRK/ZolaRK-src` 的 `main` 分支（当前仅发现该分支）、递归文件树和代码搜索，未找到 `zalo_alias_map.json`。因此没有伪造该映射表。129 个图标文件不等于 alias mapping 覆盖率 100%。
 
